@@ -1,6 +1,7 @@
 import { mountTasks } from "./modules/tasks.js";
 import { mountWeeklyReflection } from "./weekly-reflection.js";
 import { mountProfile } from "./modules/profile.js";
+import { mountStudies } from "./modules/studies.js";
 import { supabase } from "./supabase.js";
 const content = document.querySelector(".dashboard-content");
 const heading = document.querySelector("#page-heading");
@@ -18,6 +19,11 @@ document.addEventListener("click", async (event) => {
   if (section === "account") {
     content.innerHTML = '<div id="account-module-root"></div>';
     await mountProfile(content.querySelector("#account-module-root"));
+    return;
+  }
+  if (section === "studies") {
+    content.innerHTML = '<div id="studies-module-root"></div>';
+    await mountStudies(content.querySelector("#studies-module-root"));
     return;
   }
   if (section === "tasks") {
