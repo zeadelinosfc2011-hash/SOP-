@@ -60,16 +60,29 @@ function showDashboard(user) {
 
   const metadataName = user?.user_metadata?.display_name;
   const emailName = user?.email?.split("@")[0];
-  const name = metadataName || emailName || "Minha conta";
-  const firstName = name.trim().split(/\s+/)[0];
+  const fallbackName = metadataName || emailName || "Minha conta";
+  const renderName = (name) => {
+    const firstName = name.trim().split(/\s+/)[0] || "Minha conta";
+    $("#welcome-title").textContent = "Olá, " + firstName + ". Vamos avançar?";
+    $("#sidebar-user-name").textContent = name;
+    $("#user-avatar").textContent = firstName.charAt(0).toUpperCase();
+    $("#profile-button").textContent = firstName.charAt(0).toUpperCase();
+  };
 
-  $("#welcome-title").textContent = "Olá, " + firstName + ". Vamos avançar?";
-  $("#sidebar-user-name").textContent = name;
-  $("#user-avatar").textContent = firstName.charAt(0).toUpperCase();
-  $("#profile-button").textContent = firstName.charAt(0).toUpperCase();
+  renderName(fallbackName);
   $("#today-label").textContent = new Intl.DateTimeFormat("pt-BR", {
     weekday: "short", day: "2-digit", month: "short"
   }).format(new Date());
+
+  // O nome oficial do perfil vem da tabela protegida, não dos metadados de autenticação.
+  supabase.from("pos_profiles")
+    .select("display_name")
+    .eq("id", user.id)
+    .maybeSingle()
+    .then(({ data }) => {
+      if (data?.display_name) renderName(data.display_name);
+    })
+    .catch(() => {});
 }
 
 function showAuth() {
