@@ -45,7 +45,7 @@ export async function mountStudies(root) {
     '<div class="study-timer-card"><div class="study-timer-label">TEMPO DE CONCENTRAÇÃO</div><div class="study-clock" id="st-clock">00:00:00</div><div class="study-timer-track"><span id="st-progress"></span></div><div class="study-timer-controls"><button id="st-start" class="study-btn study-btn-primary" type="button">▶ Iniciar sessão</button><button id="st-pause" class="study-btn" type="button" disabled>Pausar</button><button id="st-finish" class="study-btn study-btn-finish" type="button" disabled>Concluir e salvar</button></div><p id="st-message" class="study-feedback" role="status" aria-live="polite"></p></div>',
     '<label class="study-notes-label" for="st-notes">Anotações desta sessão <span>opcional</span></label><textarea id="st-notes" rows="3" maxlength="1500" placeholder="O que aprendeu? Quais dúvidas ficaram?"></textarea></section>',
     '<section class="study-panel"><div class="study-section-heading"><div><span class="study-kicker">SEU MAPA DE CONHECIMENTO</span><h2>Minhas disciplinas</h2><p>Separe os assuntos por área de estudo.</p></div><span class="study-heading-symbol">▤</span></div>',
-    '<form id="st-form" class="study-add-form"><label class="study-add-input">Nova disciplina<input id="st-name" maxlength="120" placeholder="Ex.: Matemática" required></label><label class="study-add-input">Descrição <span>opcional</span><input id="st-description" maxlength="500" placeholder="Ex.: Álgebra, funções e geometria"></label><button class="study-btn study-btn-primary" type="submit">+ Adicionar</button></form><div id="st-list" class="study-subject-grid"></div></section>',
+    '<form id="st-form" class="study-add-form"><label class="study-add-input">Nova disciplina<input id="st-name" maxlength="120" placeholder="Ex.: Matemática" required></label><label class="study-add-input">Descrição <span>opcional</span><input id="st-description" maxlength="500" placeholder="Ex.: Álgebra, funções e geometria"></label><button class="study-btn study-btn-primary" type="submit">+ Adicionar</button></form><p id="st-subject-message" class="study-feedback" role="status" aria-live="polite"></p><div id="st-list" class="study-subject-grid"></div></section>',
     '<section class="study-panel"><div class="study-section-heading"><div><span class="study-kicker">HISTÓRICO</span><h2>Últimas sessões</h2><p>Veja o que você já construiu.</p></div><div class="study-history-tools"><button type="button" id="st-clear-history" class="study-btn study-btn-danger">Limpar histórico</button><span class="study-heading-symbol">◷</span></div></div><div id="st-history" class="study-history"></div></section>',
     '</div>',
     '<section class="study-panel study-materials-panel" id="study-materials-panel" hidden><div class="study-section-heading"><div><span class="study-kicker">BIBLIOTECA PESSOAL</span><h2>Meus materiais</h2><p>Guarde fotos do caderno, apostilas, PDFs e outros arquivos de estudo.</p></div><span class="study-heading-symbol">▧</span></div><form id="st-material-form" class="study-material-form"><label>Vincular a uma disciplina<select id="st-material-subject"><option value="">Material geral</option></select></label><label>Selecionar fotos ou arquivos<input id="st-material-files" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,application/pdf,text/plain,.doc,.docx,.ppt,.pptx,.xls,.xlsx"></label><small>Até 15 MB por arquivo. Formatos: imagens, PDF, documentos, apresentações e planilhas.</small><button class="study-btn study-btn-primary" type="submit">＋ Enviar materiais</button><p id="st-material-message" class="study-feedback" role="status" aria-live="polite"></p></form><div class="study-material-toolbar"><b>Arquivos salvos</b><span id="st-material-count">Carregando...</span></div><div id="st-material-list" class="study-material-grid"><div class="study-empty-inline">Carregando materiais...</div></div></section>',
@@ -194,11 +194,14 @@ export async function mountStudies(root) {
       if (error) throw error;
       $("#st-name").value = "";
       $("#st-description").value = "";
+      $("#st-subject-message").textContent = "Disciplina cadastrada.";
+      $("#st-subject-message").classList.remove("error");
       await loadData();
     } catch (error) {
       console.error("SOP study subject insert error:", error);
       const duplicate = error?.code === "23505";
-      message(duplicate ? "Esta disciplina já está cadastrada." : (error?.message || "Não foi possível adicionar a disciplina. Verifique os dados e tente novamente."), true);
+      $("#st-subject-message").textContent = duplicate ? "Esta disciplina já está cadastrada." : (error?.message || "Não foi possível cadastrar a disciplina. Verifique os dados e tente novamente.");
+      $("#st-subject-message").classList.add("error");
     } finally {
       button.disabled = false;
     }
