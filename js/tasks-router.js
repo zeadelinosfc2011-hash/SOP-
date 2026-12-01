@@ -1,5 +1,6 @@
 import { mountTasks } from "./modules/tasks.js";
 import { mountWeeklyReflection } from "./weekly-reflection.js";
+import { supabase } from "./supabase.js";
 const content = document.querySelector(".dashboard-content");
 const heading = document.querySelector("#page-heading");
 const overviewMarkup = content.innerHTML;
@@ -20,3 +21,7 @@ document.addEventListener("click", async (event) => {
   }
   content.innerHTML = '<section class="tasks-module"><div class="module-header"><div><span class="eyebrow">MÓDULO DO SOP</span><h1>' + labels[section] + '</h1><p>Este módulo será ativado depois que concluirmos e testarmos Tarefas.</p></div></div><div class="tasks-empty"><span>◇</span><h3>Em desenvolvimento</h3><p>Os dados e a estrutura deste módulo já estão previstos no banco. Vamos implementá-lo em uma etapa própria.</p></div></section>';
 }, true);
+
+supabase.auth.onAuthStateChange((event, session) => {
+  if (session) Promise.resolve().then(() => mountWeeklyReflection());
+});
