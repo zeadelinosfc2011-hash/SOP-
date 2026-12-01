@@ -244,6 +244,8 @@ export async function mountStudies(root) {
 
   const MATERIAL_BUCKET = "sop-study-materials";
   const MAX_FILE_SIZE = 15 * 1024 * 1024;
+  const mimeByExtension = {pdf:"application/pdf",txt:"text/plain",jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",heic:"image/heic",doc:"application/msword",docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",ppt:"application/vnd.ms-powerpoint",pptx:"application/vnd.openxmlformats-officedocument.presentationml.presentation",xls:"application/vnd.ms-excel",xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"};
+  const getFileMime = file => file.type || mimeByExtension[file.name.split(".").pop().toLowerCase()] || "";
   const allowedMime = new Set([
     "image/jpeg","image/png","image/webp","image/heic","application/pdf","text/plain",
     "application/msword","application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -302,7 +304,7 @@ export async function mountStudies(root) {
       materialMessage.classList.add("error");
       return;
     }
-    const invalid = files.find(file => file.size > MAX_FILE_SIZE || !allowedMime.has(file.type));
+    const invalid = files.find(file => file.size > MAX_FILE_SIZE || !allowedMime.has(getFileMime(file)));
     if (invalid) {
       materialMessage.textContent = invalid.size > MAX_FILE_SIZE
         ? "O arquivo "+invalid.name+" ultrapassa o limite de 15 MB."
@@ -318,7 +320,7 @@ export async function mountStudies(root) {
       materialMessage.textContent = "Enviando "+(uploaded+1)+" de "+files.length+": "+file.name;
       const safeName = file.name.normalize("NFKD").replace(/[^\w.-]+/g,"_").slice(-120) || "material";
       const path = user.id+"/"+crypto.randomUUID()+"-"+safeName;
-      const mime = file.type || "application/octet-stream";
+      const mime = getFileMime(file);
       const upload = await supabase.storage.from(MATERIAL_BUCKET).upload(path,file,{contentType:mime,upsert:false});
       if (upload.error) {
         materialMessage.textContent = "Falha ao enviar "+file.name+". "+upload.error.message;
