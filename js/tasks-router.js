@@ -1,0 +1,21 @@
+import { mountTasks } from "./modules/tasks.js";
+const content = document.querySelector(".dashboard-content");
+const heading = document.querySelector("#page-heading");
+const overviewMarkup = content.innerHTML;
+const labels = { overview:"Visão geral", tasks:"Tarefas", agenda:"Agenda", studies:"Estudos", projects:"Projetos", goals:"Objetivos e hábitos", finance:"Finanças", notes:"Anotações" };
+document.addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-section]");
+  if (!button || !labels[button.dataset.section]) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  const section = button.dataset.section;
+  document.querySelectorAll(".nav-item").forEach(item => item.classList.toggle("active", item.dataset.section === section));
+  heading.textContent = labels[section];
+  if (section === "overview") { content.innerHTML = overviewMarkup; return; }
+  if (section === "tasks") {
+    content.innerHTML = '<div id="tasks-module-root"></div>';
+    await mountTasks(content.querySelector("#tasks-module-root"));
+    return;
+  }
+  content.innerHTML = '<section class="tasks-module"><div class="module-header"><div><span class="eyebrow">MÓDULO DO SOP</span><h1>' + labels[section] + '</h1><p>Este módulo será ativado depois que concluirmos e testarmos Tarefas.</p></div></div><div class="tasks-empty"><span>◇</span><h3>Em desenvolvimento</h3><p>Os dados e a estrutura deste módulo já estão previstos no banco. Vamos implementá-lo em uma etapa própria.</p></div></section>';
+}, true);
