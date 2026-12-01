@@ -1,5 +1,6 @@
 import { supabase } from "../supabase.js";
 import { escapeHTML, formatBRL, parseAmount } from "./workspace-utils.mjs";
+import { mountHabits } from "./habits.js";
 
 const cfg = {
   agenda: { title:"Agenda", table:"pos_calendar_events", columns:"id,title,description,starts_at,ends_at,location,category" },
@@ -18,6 +19,7 @@ export async function mountWorkspace(root, section) {
   let rows=[],cats=[],editing=null;
   root.innerHTML='<section class="tasks-module workspace-module"><header class="module-header"><div><span class="eyebrow">SOP · ORGANIZAÇÃO</span><h1>'+c.title+'</h1><p>Crie, consulte, edite e organize seus registros.</p></div><button class="button button-gold" data-action="new">＋ Adicionar</button></header><div id="ws-summary" class="workspace-summary"></div><div class="workspace-toolbar"><input id="ws-search" class="field" type="search" placeholder="Pesquisar registros"><span id="ws-count"></span></div><div id="ws-list" class="workspace-content">Carregando...</div><dialog id="ws-dialog" class="task-dialog"><form id="ws-form" class="task-form"><div class="panel-heading"><h2 id="ws-title">Novo registro</h2><button type="button" class="dialog-close" data-action="close">×</button></div><div id="ws-fields" class="workspace-fields"></div><p id="ws-error" class="message" role="status"></p><div class="task-form-actions"><button type="button" class="button button-outline" data-action="close">Cancelar</button><button class="button button-gold" type="submit">Salvar</button></div></form></dialog></section>';
   const host=root.querySelector(".workspace-module"),list=host.querySelector("#ws-list"),dialog=host.querySelector("#ws-dialog"),form=host.querySelector("#ws-form");
+  if(section==="goals") list.insertAdjacentHTML("afterend",'<div id="habits-root"></div>');
   const val=n=>form.elements.namedItem(n)?.value?.trim()||"";
   const input=(n,l,t,v="",x="")=>'<label class="workspace-field">'+l+'<input class="field" name="'+n+'" type="'+t+'" value="'+esc(v)+'" '+x+'></label>';
   const area=(n,l,v="")=>'<label class="workspace-field workspace-full">'+l+'<textarea class="field task-textarea" name="'+n+'">'+esc(v)+'</textarea></label>';
@@ -77,5 +79,5 @@ export async function mountWorkspace(root, section) {
     }catch(err){msg.textContent=err.message||"Não foi possível salvar.";}
   });
   host.querySelector("#ws-search").addEventListener("input",render);
-  try{await load();}catch(err){list.innerHTML='<p class="tasks-error">Falha ao carregar: '+esc(err.message)+'</p>';}
+  try{await load();if(section==="goals")await mountHabits(host.querySelector("#habits-root"));}catch(err){list.innerHTML='<p class="tasks-error">Falha ao carregar: '+esc(err.message)+'</p>';}
 }
