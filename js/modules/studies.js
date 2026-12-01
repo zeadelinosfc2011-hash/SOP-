@@ -46,7 +46,7 @@ export async function mountStudies(root) {
     '<label class="study-notes-label" for="st-notes">Anotações desta sessão <span>opcional</span></label><textarea id="st-notes" rows="3" maxlength="1500" placeholder="O que aprendeu? Quais dúvidas ficaram?"></textarea></section>',
     '<section class="study-panel"><div class="study-section-heading"><div><span class="study-kicker">SEU MAPA DE CONHECIMENTO</span><h2>Minhas disciplinas</h2><p>Separe os assuntos por área de estudo.</p></div><span class="study-heading-symbol">▤</span></div>',
     '<form id="st-form" class="study-add-form"><label class="study-add-input">Nova disciplina<input id="st-name" maxlength="120" placeholder="Ex.: Matemática" required></label><label class="study-add-input">Descrição <span>opcional</span><input id="st-description" maxlength="500" placeholder="Ex.: Álgebra, funções e geometria"></label><button class="study-btn study-btn-primary" type="submit">+ Adicionar</button></form><div id="st-list" class="study-subject-grid"></div></section>',
-    '<section class="study-panel"><div class="study-section-heading"><div><span class="study-kicker">HISTÓRICO</span><h2>Últimas sessões</h2><p>Veja o que você já construiu.</p></div><span class="study-heading-symbol">◷</span></div><div id="st-history" class="study-history"></div></section>',
+    '<section class="study-panel"><div class="study-section-heading"><div><span class="study-kicker">HISTÓRICO</span><h2>Últimas sessões</h2><p>Veja o que você já construiu.</p></div><div class="study-history-tools"><button type="button" id="st-clear-history" class="study-btn study-btn-danger">Limpar histórico</button><span class="study-heading-symbol">◷</span></div></div><div id="st-history" class="study-history"></div></section>',
     '</div>',
     '<section class="study-panel study-materials-panel" id="study-materials-panel" hidden><div class="study-section-heading"><div><span class="study-kicker">BIBLIOTECA PESSOAL</span><h2>Meus materiais</h2><p>Guarde fotos do caderno, apostilas, PDFs e outros arquivos de estudo.</p></div><span class="study-heading-symbol">▧</span></div><form id="st-material-form" class="study-material-form"><label>Vincular a uma disciplina<select id="st-material-subject"><option value="">Material geral</option></select></label><label>Selecionar fotos ou arquivos<input id="st-material-files" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,application/pdf,text/plain,.doc,.docx,.ppt,.pptx,.xls,.xlsx"></label><small>Até 15 MB por arquivo. Formatos: imagens, PDF, documentos, apresentações e planilhas.</small><button class="study-btn study-btn-primary" type="submit">＋ Enviar materiais</button><p id="st-material-message" class="study-feedback" role="status" aria-live="polite"></p></form><div class="study-material-toolbar"><b>Arquivos salvos</b><span id="st-material-count">Carregando...</span></div><div id="st-material-list" class="study-material-grid"><div class="study-empty-inline">Carregando materiais...</div></div></section>',
     '<aside class="study-side-column"><section class="study-panel study-method-panel"><span class="study-kicker">APRENDA A APRENDER</span><h2>Métodos de estudo</h2><p class="study-panel-intro">Escolha uma técnica para experimentar na próxima sessão.</p><div class="study-method-tabs" role="tablist" aria-label="Métodos de estudo"><button type="button" class="active" data-method="recall">Recordação ativa</button><button type="button" data-method="feynman">Técnica de Feynman</button><button type="button" data-method="spaced">Revisão espaçada</button><button type="button" data-method="practice">Prática deliberada</button></div><div id="st-method-content" class="study-method-content"></div></section>',
@@ -72,7 +72,7 @@ export async function mountStudies(root) {
 
   let subjects = [];
   let sessions = [];
-  let elapsed = 0;
+  let elapsedMs = 0;
   let startedAt = null;
   let sessionStartedAt = null;
   let ticker = null;
@@ -96,8 +96,16 @@ export async function mountStudies(root) {
   root.querySelectorAll("[data-method]").forEach(button => button.addEventListener("click",()=>renderMethod(button.dataset.method)));
   renderMethod("recall");
 
+  function elapsedSeconds() { return Math.floor((elapsedMs + (running && startedAt ? Date.now() - startedAt : 0)) / 1000); }
+  function formatDuration(totalSeconds) {
+    const seconds = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+    const hours = Math.floor(seconds / 3600), minutes = Math.floor((seconds % 3600) / 60), remainder = seconds % 60;
+    if (hours) return hours + "h " + String(minutes).padStart(2,"0") + "min";
+    if (minutes) return minutes + "min " + remainder + "s";
+    return remainder + "s";
+  }
   function updateClock() {
-    const seconds = elapsed + (running && startedAt ? Math.floor((Date.now()-startedAt)/1000) : 0);
+    const seconds = elapsedSeconds();
     $("#st-clock").textContent = clock(seconds);
     $("#st-progress").style.width = (seconds % 1500 / 1500 * 100) + "%";
   }
@@ -105,8 +113,8 @@ export async function mountStudies(root) {
   function timerButtons() {
     $("#st-start").disabled = running;
     $("#st-pause").disabled = !running;
-    $("#st-finish").disabled = !running && elapsed === 0;
-    $("#st-start").textContent = elapsed ? "▶ Continuar" : "▶ Iniciar sessão";
+    $("#st-finish").disabled = !running && elapsedSeconds() === 0;
+    $("#st-start").textContent = elapsedMs ? "▶ Continuar" : "▶ Iniciar sessão";
     $("#st-status").textContent = running ? "● EM FOCO" : "● PRONTO";
     $("#st-status").classList.toggle("is-running", running);
   }
@@ -125,7 +133,7 @@ export async function mountStudies(root) {
 
   $("#st-pause").addEventListener("click",()=>{
     if (!running) return;
-    elapsed += Math.floor((Date.now()-startedAt)/1000);
+    elapsedMs += Date.now()-startedAt;
     running = false;
     startedAt = null;
     clearInterval(ticker);
@@ -143,9 +151,11 @@ export async function mountStudies(root) {
       clearInterval(ticker);
       ticker = null;
     }
+    const durationSeconds = elapsedSeconds();
     const subjectId = $("#st-subject").value;
     const title = $("#st-title").value.trim();
     if (!subjectId || !title) { message("Escolha uma disciplina e informe o assunto.",true); timerButtons(); return; }
+    if (durationSeconds < 1) { message("A sessão precisa ter pelo menos 1 segundo para ser salva.",true); timerButtons(); return; }
     $("#st-finish").disabled = true;
     try {
       const {error} = await supabase.from("pos_study_sessions").insert({
@@ -154,10 +164,11 @@ export async function mountStudies(root) {
         title:title,
         notes:$("#st-notes").value.trim() || null,
         started_at:new Date(sessionStartedAt || Date.now()).toISOString(),
-        duration_minutes:Math.max(1,Math.round(elapsed/60))
+        duration_seconds:durationSeconds,
+        duration_minutes:Math.max(1,Math.ceil(durationSeconds/60))
       });
       if (error) throw error;
-      elapsed = 0;
+      elapsedMs = 0;
       sessionStartedAt = null;
       $("#st-title").value = "";
       $("#st-notes").value = "";
@@ -208,10 +219,23 @@ export async function mountStudies(root) {
     }
   });
 
+  $("#st-clear-history").addEventListener("click", async () => {
+    if (!sessions.length) { message("O histórico já está vazio."); return; }
+    if (!confirm("Apagar todas as sessões e zerar as estatísticas? Disciplinas e arquivos serão preservados. Esta ação não pode ser desfeita.")) return;
+    const button = $("#st-clear-history"); button.disabled = true;
+    try {
+      const { error } = await supabase.from("pos_study_sessions").delete().eq("user_id", user.id);
+      if (error) throw error;
+      elapsedMs = 0; sessionStartedAt = null; updateClock(); timerButtons();
+      message("Histórico apagado. Disciplinas e arquivos foram preservados."); await loadData();
+    } catch (error) { message("Não foi possível limpar o histórico. " + (error?.message || ""), true); }
+    finally { button.disabled = false; }
+  });
+
   async function loadData() {
     const [subjectResult,sessionResult] = await Promise.all([
       supabase.from("pos_study_subjects").select("id,name,description,created_at").eq("user_id",user.id).order("created_at",{ascending:true}),
-      supabase.from("pos_study_sessions").select("id,subject_id,title,started_at,duration_minutes").eq("user_id",user.id).order("started_at",{ascending:false}).limit(30)
+      supabase.from("pos_study_sessions").select("id,subject_id,title,started_at,duration_minutes,duration_seconds").eq("user_id",user.id).order("started_at",{ascending:false}).limit(30)
     ]);
     if (subjectResult.error || sessionResult.error) {
       $("#st-list").innerHTML = '<p class="study-feedback error">Não foi possível carregar os dados. Atualize a página e tente novamente.</p>';
@@ -224,14 +248,14 @@ export async function mountStudies(root) {
     $("#st-subject").innerHTML = subjects.length ? '<option value="">Selecione uma disciplina</option>'+subjects.map(s=>'<option value="'+s.id+'">'+esc(s.name)+'</option>').join("") : '<option value="">Cadastre uma disciplina primeiro</option>';
     if (subjects.some(s=>s.id===selected)) $("#st-subject").value = selected;
 
-    const total = sessions.reduce((sum,s)=>sum+Number(s.duration_minutes||0),0);
-    $("#st-total").textContent = Math.floor(total/60)+"h "+String(total%60).padStart(2,"0")+"min";
+    const totalSeconds = sessions.reduce((sum,s)=>sum+Number(s.duration_seconds ?? Number(s.duration_minutes||0)*60),0);
+    $("#st-total").textContent = formatDuration(totalSeconds);
     $("#st-count").textContent = String(sessions.length);
     $("#st-subjects").textContent = String(subjects.length);
 
     $("#st-list").innerHTML = subjects.length ? subjects.map((subject,index)=>{
       const related = sessions.filter(s=>s.subject_id===subject.id);
-      const minutes = related.reduce((sum,s)=>sum+Number(s.duration_minutes||0),0);
+      const seconds = related.reduce((sum,s)=>sum+Number(s.duration_seconds ?? Number(s.duration_minutes||0)*60),0);
       return '<article class="study-subject-card"><div class="study-subject-icon">'+String(index+1).padStart(2,"0")+'</div><div class="study-subject-info"><h3>'+esc(subject.name)+'</h3><p>'+esc(subject.description||"Construa seu domínio deste assunto.")+'</p><small>'+related.length+' sessões · '+minutes+' min registrados</small></div><div class="study-subject-actions"><button type="button" data-choose="'+subject.id+'">Estudar →</button><button type="button" class="study-delete" data-remove="'+subject.id+'" aria-label="Excluir '+esc(subject.name)+'">×</button></div></article>';
     }).join("") : '<div class="study-empty-inline"><b>Seu mapa começa aqui.</b><span>Adicione sua primeira disciplina acima para organizar os assuntos.</span></div>';
 
