@@ -81,6 +81,7 @@
           <button class="nav-item" data-section="goals"><span>◎</span> Objetivos e hábitos</button>
           <button class="nav-item" data-section="finance"><span>↗</span> Finanças</button>
           <button class="nav-item" data-section="notes"><span>▤</span> Anotações</button>
+          <button class="nav-item account-nav-item" data-section="account"><span>J</span> Minha conta</button>
         </nav>
         <div class="sidebar-bottom"><div class="sidebar-rule"></div><div class="user-mini"><span class="avatar" id="user-avatar">S</span><span><b id="sidebar-user-name">Minha conta</b><small>Área pessoal</small></span></div></div>
       </aside>
@@ -88,7 +89,7 @@
       <div class="dashboard-main">
         <header class="dashboard-topbar">
           <div><span class="eyebrow">SEU CENTRO DE COMANDO</span><h2 id="page-heading">Visão geral</h2></div>
-          <div class="topbar-actions"><span class="today-pill" id="today-label"></span><button class="avatar avatar-button" id="profile-button" type="button" aria-label="Perfil do usuário">S</button></div>
+          <div class="topbar-actions"><span class="today-pill" id="today-label"></span><button class="avatar avatar-button" id="profile-button" data-section="account" type="button" aria-label="Minha conta">J</button></div>
         </header>
         <div class="dashboard-content">
           <section class="welcome-banner">
@@ -99,6 +100,25 @@
             <article class="metric-card"><span class="metric-label">Tarefas em aberto</span><strong>—</strong><small>Seu próximo passo começa aqui</small><span class="metric-mark">✓</span></article>
             <article class="metric-card"><span class="metric-label">Projetos ativos</span><strong>—</strong><small>Ideias em construção</small><span class="metric-mark">◇</span></article>
             <article class="metric-card"><span class="metric-label">Metas em andamento</span><strong>—</strong><small>Direção para seus objetivos</small><span class="metric-mark">◎</span></article>
+          </section>
+          <section class="content-panel sop-progress" aria-labelledby="sop-progress-title">
+            <div class="panel-heading"><div><span class="eyebrow">EVOLUÇÃO DO SISTEMA</span><h3 id="sop-progress-title">Progresso do SOP</h3></div><span class="progress-fraction">5 <small>/ 11 etapas</small></span></div>
+            <div class="progress-track" role="progressbar" aria-label="Etapas principais concluídas" aria-valuemin="0" aria-valuemax="11" aria-valuenow="5"><span style="width:45.45%"></span></div>
+            <div class="progress-summary"><strong>45% concluído</strong><span>6 etapas restantes</span></div>
+            <div class="progress-roadmap">
+              <div class="roadmap-item done"><span>✓</span><div><b>Acesso e autenticação</b><small>Cadastro, login e recuperação de senha</small></div><em>Concluído</em></div>
+              <div class="roadmap-item done"><span>✓</span><div><b>Painel principal</b><small>Estrutura inicial e navegação</small></div><em>Concluído</em></div>
+              <div class="roadmap-item done"><span>✓</span><div><b>Tarefas</b><small>Criação, edição e conclusão</small></div><em>Concluído</em></div>
+              <div class="roadmap-item done"><span>✓</span><div><b>Reflexão semanal</b><small>Registro pessoal salvo na nuvem</small></div><em>Concluído</em></div>
+              <div class="roadmap-item done"><span>✓</span><div><b>Minha conta</b><small>Perfil e dados pessoais opcionais</small></div><em>Concluído</em></div>
+              <div class="roadmap-item"><span>6</span><div><b>Agenda</b><small>Eventos e compromissos</small></div><em>Planejado</em></div>
+              <div class="roadmap-item"><span>7</span><div><b>Estudos</b><small>Disciplinas e sessões de estudo</small></div><em>Planejado</em></div>
+              <div class="roadmap-item"><span>8</span><div><b>Projetos</b><small>Planejamento e acompanhamento</small></div><em>Planejado</em></div>
+              <div class="roadmap-item"><span>9</span><div><b>Objetivos e hábitos</b><small>Metas e consistência</small></div><em>Planejado</em></div>
+              <div class="roadmap-item"><span>10</span><div><b>Finanças</b><small>Receitas, despesas e categorias</small></div><em>Planejado</em></div>
+              <div class="roadmap-item"><span>11</span><div><b>Anotações</b><small>Organização de ideias e registros</small></div><em>Planejado</em></div>
+            </div>
+            <p class="progress-footnote">Indicador baseado nas 11 etapas principais previstas para a primeira versão. A porcentagem muda conforme os módulos forem implementados e testados.</p>
           </section>
           <section class="workspace-grid">
             <article class="content-panel quick-panel"><div class="panel-heading"><div><span class="eyebrow">ACESSO RÁPIDO</span><h3>Seu ambiente</h3></div><span class="panel-star">✦</span></div>
