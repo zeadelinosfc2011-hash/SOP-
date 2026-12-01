@@ -60,7 +60,8 @@ export async function mountWorkspace(root, section) {
   host.addEventListener("click",async e=>{
     const b=e.target.closest("[data-action]");if(!b)return;
     if(b.dataset.action==="new")return open();
-    if(b.dataset.action==="close")return dialog.close();\n    if(b.dataset.action==="new-category"){const name=prompt("Nome da categoria");if(!name?.trim())return;const kind=prompt("Tipo: income para receita ou expense para despesa","expense");if(!["income","expense"].includes(kind||"")){alert("Tipo inválido.");return;}const q=await supabase.from("pos_finance_categories").insert({user_id:user.id,name:name.trim(),kind});if(q.error){alert(q.error.message);return;}await load();return;}
+    if(b.dataset.action==="close")return dialog.close();
+    if(b.dataset.action==="new-category"){const name=prompt("Nome da categoria");if(!name?.trim())return;const kind=prompt("Tipo: income para receita ou expense para despesa","expense");if(!["income","expense"].includes(kind||"")){alert("Tipo inválido.");return;}const q=await supabase.from("pos_finance_categories").insert({user_id:user.id,name:name.trim(),kind});if(q.error){alert(q.error.message);return;}await load();return;}
     const card=b.closest("[data-id]"),r=rows.find(x=>x.id===card?.dataset.id);if(!r)return;
     if(b.dataset.action==="edit")return open(r);
     if(b.dataset.action==="delete"){if(!confirm("Excluir este registro?"))return;b.disabled=true;const q=await supabase.from(c.table).delete().eq("id",r.id);if(q.error){alert(q.error.message);b.disabled=false;return;}await load();}
