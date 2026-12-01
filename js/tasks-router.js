@@ -1,10 +1,11 @@
 import { mountTasks } from "./modules/tasks.js";
 import { mountWeeklyReflection } from "./weekly-reflection.js";
+import { mountProfile } from "./modules/profile.js";
 import { supabase } from "./supabase.js";
 const content = document.querySelector(".dashboard-content");
 const heading = document.querySelector("#page-heading");
 const overviewMarkup = content.innerHTML;
-const labels = { overview:"Visão geral", tasks:"Tarefas", agenda:"Agenda", studies:"Estudos", projects:"Projetos", goals:"Objetivos e hábitos", finance:"Finanças", notes:"Anotações" };
+const labels = { overview:"Visão geral", tasks:"Tarefas", agenda:"Agenda", studies:"Estudos", projects:"Projetos", goals:"Objetivos e hábitos", finance:"Finanças", notes:"Anotações", account:"Minha conta" };
 document.addEventListener("click", async (event) => {
   const button = event.target.closest("[data-section]");
   if (!button || !labels[button.dataset.section]) return;
@@ -14,6 +15,11 @@ document.addEventListener("click", async (event) => {
   document.querySelectorAll(".nav-item").forEach(item => item.classList.toggle("active", item.dataset.section === section));
   heading.textContent = labels[section];
   if (section === "overview") { content.innerHTML = overviewMarkup; await mountWeeklyReflection(); return; }
+  if (section === "account") {
+    content.innerHTML = '<div id="account-module-root"></div>';
+    await mountProfile(content.querySelector("#account-module-root"));
+    return;
+  }
   if (section === "tasks") {
     content.innerHTML = '<div id="tasks-module-root"></div>';
     await mountTasks(content.querySelector("#tasks-module-root"));
