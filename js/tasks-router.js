@@ -2,6 +2,7 @@ import { mountTasks } from "./modules/tasks.js";
 import { mountWeeklyReflection } from "./weekly-reflection.js";
 import { mountProfile } from "./modules/profile.js";
 import { mountStudies } from "./modules/studies.js";
+import { mountDashboardMetrics } from "./dashboard-metrics.js";
 import { supabase } from "./supabase.js";
 const content = document.querySelector(".dashboard-content");
 const heading = document.querySelector("#page-heading");
@@ -15,7 +16,7 @@ document.addEventListener("click", async (event) => {
   const section = button.dataset.section;
   document.querySelectorAll(".nav-item").forEach(item => item.classList.toggle("active", item.dataset.section === section));
   heading.textContent = labels[section];
-  if (section === "overview") { content.innerHTML = overviewMarkup; await mountWeeklyReflection(); return; }
+  if (section === "overview") { content.innerHTML = overviewMarkup; await Promise.all([mountWeeklyReflection(), mountDashboardMetrics()]); return; }
   if (section === "account") {
     content.innerHTML = '<div id="account-module-root"></div>';
     await mountProfile(content.querySelector("#account-module-root"));
@@ -35,5 +36,5 @@ document.addEventListener("click", async (event) => {
 }, true);
 
 supabase.auth.onAuthStateChange((event, session) => {
-  if (session) Promise.resolve().then(() => mountWeeklyReflection());
+  if (session) Promise.resolve().then(() => Promise.all([mountWeeklyReflection(), mountDashboardMetrics()]));
 });
