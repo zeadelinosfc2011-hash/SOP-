@@ -117,11 +117,19 @@ export async function mountProfile(root) {
       if (metadataError) throw metadataError;
 
       const first = displayName.trim().split(/\s+/)[0];
-      root.querySelector("#account-avatar").textContent = first.charAt(0).toUpperCase();
-      document.querySelector("#sidebar-user-name").textContent = displayName;
-      document.querySelector("#user-avatar").textContent = first.charAt(0).toUpperCase();
-      document.querySelector("#profile-button").textContent = first.charAt(0).toUpperCase();
-      document.querySelector("#welcome-title").textContent = "Olá, " + first + ". Vamos avançar?";
+      const initial = first.charAt(0).toUpperCase();
+      const accountAvatar = root.querySelector("#account-avatar");
+      const sidebarName = document.querySelector("#sidebar-user-name");
+      const sidebarAvatar = document.querySelector("#user-avatar");
+      const profileButton = document.querySelector("#profile-button");
+      const welcomeTitle = document.querySelector("#welcome-title");
+
+      if (accountAvatar) accountAvatar.textContent = initial;
+      if (sidebarName) sidebarName.textContent = displayName;
+      if (sidebarAvatar) sidebarAvatar.textContent = initial;
+      if (profileButton) profileButton.textContent = initial;
+      // O título de boas-vindas não existe enquanto outra seção substitui o painel inicial.
+      if (welcomeTitle) welcomeTitle.textContent = "Olá, " + first + ". Vamos avançar?";
       profileMessage.textContent = "Perfil atualizado com sucesso.";
     } catch (error) {
       profileMessage.textContent = error.message || "Não foi possível salvar o perfil.";
