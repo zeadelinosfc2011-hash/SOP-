@@ -5,7 +5,11 @@ const PAGE_SIZE = 500;
 const MAX_VISIBLE_RESULTS = 120;
 const AREA_LABELS = { all:"Tudo", tasks:"Tarefas", studies:"Estudos", projects:"Projetos", agenda:"Calendário", goals:"Objetivos", habits:"Hábitos", finance:"Finanças", notes:"Anotações", account:"Perfil" };
 const AREA_ICONS = { tasks:"✓", studies:"∑", projects:"◇", agenda:"▦", goals:"◎", habits:"↻", finance:"↗", notes:"▤", account:"J" };
-const STATUS_LABELS = { pending:"Pendente", in_progress:"Em andamento", completed:"Concluído", cancelled:"Cancelado", planned:"Planejado", active:"Ativo", paused:"Pausado", archived:"Arquivado" };\nconst PRIORITY_LABELS = { low:"Baixa prioridade", medium:"Média prioridade", high:"Alta prioridade", urgent:"Urgente" };\nconst KIND_LABELS = { income:"Receita", expense:"Despesa", daily:"Diário", weekly:"Semanal", custom:"Personalizado", personal:"Pessoal", business:"Empresarial", solo:"Individual", group:"Em grupo" };\nconst localized = (value, labels = STATUS_LABELS) => labels[value] || value || "";\nconst esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const STATUS_LABELS = { pending:"Pendente", in_progress:"Em andamento", completed:"Concluído", cancelled:"Cancelado", planned:"Planejado", active:"Ativo", paused:"Pausado", archived:"Arquivado" };
+const PRIORITY_LABELS = { low:"Baixa prioridade", medium:"Média prioridade", high:"Alta prioridade", urgent:"Urgente" };
+const KIND_LABELS = { income:"Receita", expense:"Despesa", daily:"Diário", weekly:"Semanal", custom:"Personalizado", personal:"Pessoal", business:"Empresarial", solo:"Individual", group:"Em grupo" };
+const localized = (value, labels = STATUS_LABELS) => labels[value] || value || "";
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const dateTime = value => {
   if (!value) return "";
   const date = new Date(value);
@@ -222,7 +226,11 @@ export function mountGlobalSearch() {
     loading = true; refreshButton.disabled = true;
     status.textContent = "Sincronizando suas áreas de trabalho...";
     resultsRoot.innerHTML = '<div class="global-search-loading"><span class="search-spinner"></span><b>Atualizando índice</b><small>Consultando seus registros com segurança...</small></div>';
-    try {\n      const nextIndex = await loadIndex(user);\n      if (version !== sessionVersion) return;\n      index = nextIndex; activeUserId = user.id; render();\n    }
+    try {
+      const nextIndex = await loadIndex(user);
+      if (version !== sessionVersion) return;
+      index = nextIndex; activeUserId = user.id; render();
+    }
     catch (error) {
       console.error("SOP global search error:",error);
       status.textContent = "Não foi possível concluir a pesquisa.";
@@ -271,7 +279,9 @@ export function mountGlobalSearch() {
     }
   });
   supabase.auth.onAuthStateChange(event => {
+    if (event === "SIGNED_OUT" || event === "SIGNED_IN") sessionVersion++;
     if (event === "SIGNED_OUT") {
+      loading = false; refreshButton.disabled = false;
       index = null; activeUserId = null; input.value = ""; activeArea = "all";
       const all = filterRoot.querySelector('[data-area-filter="all"]');
       filterRoot.querySelectorAll("[data-area-filter]").forEach(item => { const active = item === all; item.classList.toggle("active",active); item.setAttribute("aria-pressed",String(active)); });
