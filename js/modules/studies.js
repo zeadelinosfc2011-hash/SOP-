@@ -55,6 +55,7 @@ export async function mountStudies(root) {
   let sessions = [];
   let elapsed = 0;
   let startedAt = null;
+  let sessionStartedAt = null;
   let ticker = null;
   let running = false;
 
@@ -94,6 +95,7 @@ export async function mountStudies(root) {
   $("#st-start").addEventListener("click",()=>{
     if (!$("#st-subject").value) return message("Escolha ou cadastre uma disciplina antes de iniciar.",true);
     if (!$("#st-title").value.trim()) { message("Dê um nome ao assunto desta sessão.",true); $("#st-title").focus(); return; }
+    if (!sessionStartedAt) sessionStartedAt = Date.now();
     running = true;
     startedAt = Date.now();
     ticker = window.setInterval(updateClock,1000);
@@ -132,11 +134,12 @@ export async function mountStudies(root) {
         subject_id:subjectId,
         title:title,
         notes:$("#st-notes").value.trim() || null,
-        started_at:new Date(Date.now()-elapsed*1000).toISOString(),
+        started_at:new Date(sessionStartedAt || Date.now()).toISOString(),
         duration_minutes:Math.max(1,Math.round(elapsed/60))
       });
       if (error) throw error;
       elapsed = 0;
+      sessionStartedAt = null;
       $("#st-title").value = "";
       $("#st-notes").value = "";
       updateClock();
