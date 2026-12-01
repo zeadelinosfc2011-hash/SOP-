@@ -765,3 +765,9 @@ a { color: inherit; text-decoration: none; }
 }
 button[data-section] { touch-action:manipulation; }
 .dashboard-content[aria-busy="true"] { cursor:progress; }
+
+.study-history-tools{display:flex;align-items:center;gap:12px}
+.study-btn-danger{border:1px solid rgba(220,110,110,.42);color:#e9a0a0;background:rgba(150,55,55,.12);white-space:nowrap}
+.study-btn-danger:hover:not(:disabled){background:rgba(150,55,55,.22);border-color:rgba(220,110,110,.7)}
+.study-btn-danger:disabled{opacity:.55;cursor:wait}
+@media(max-width:600px){.study-history-tools{align-items:flex-end;flex-direction:column;gap:8px}.study-history-tools .study-btn{font-size:.78rem;padding:9px 11px}}
