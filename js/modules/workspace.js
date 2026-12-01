@@ -33,7 +33,9 @@ export async function mountWorkspace(root, section) {
   async function load(){
     if(section==="finance"){const q=await supabase.from("pos_finance_categories").select("id,name,kind").order("name");if(q.error)throw q.error;cats=q.data||[];}
     const order=section==="agenda"?"starts_at":section==="finance"?"occurred_on":section==="notes"?"updated_at":"created_at";
-    const q=await supabase.from(c.table).select(c.columns).order(order,{ascending:section==="agenda"||section==="finance"});
+    let query=supabase.from(c.table).select(c.columns).order(order,{ascending:section==="agenda"||section==="finance"});
+    if(section==="notes") query=query.not("title","like","SOP_WEEKLY_REFLECTION:%");
+    const q=await query;
     if(q.error)throw q.error;rows=q.data||[];render();
   }
   function render(){
