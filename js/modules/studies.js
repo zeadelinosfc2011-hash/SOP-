@@ -260,7 +260,7 @@ export async function mountStudies(root) {
     $("#st-list").innerHTML = subjects.length ? subjects.map((subject,index)=>{
       const related = sessions.filter(s=>s.subject_id===subject.id);
       const seconds = related.reduce((sum,s)=>sum+Number(s.duration_seconds ?? Number(s.duration_minutes||0)*60),0);
-      return '<article class="study-subject-card"><div class="study-subject-icon">'+String(index+1).padStart(2,"0")+'</div><div class="study-subject-info"><h3>'+esc(subject.name)+'</h3><p>'+esc(subject.description||"Construa seu domínio deste assunto.")+'</p><small>'+related.length+' sessões · '+minutes+' min registrados</small></div><div class="study-subject-actions"><button type="button" data-choose="'+subject.id+'">Estudar →</button><button type="button" class="study-delete" data-remove="'+subject.id+'" aria-label="Excluir '+esc(subject.name)+'">×</button></div></article>';
+      return '<article class="study-subject-card"><div class="study-subject-icon">'+String(index+1).padStart(2,"0")+'</div><div class="study-subject-info"><h3>'+esc(subject.name)+'</h3><p>'+esc(subject.description||"Construa seu domínio deste assunto.")+'</p><small>'+related.length+' sessões · '+formatDuration(seconds)+' registrados</small></div><div class="study-subject-actions"><button type="button" data-choose="'+subject.id+'">Estudar →</button><button type="button" class="study-delete" data-remove="'+subject.id+'" aria-label="Excluir '+esc(subject.name)+'">×</button></div></article>';
     }).join("") : '<div class="study-empty-inline"><b>Seu mapa começa aqui.</b><span>Adicione sua primeira disciplina acima para organizar os assuntos.</span></div>';
 
     $("#st-history").innerHTML = sessions.length ? sessions.slice(0,8).map(session=>{
