@@ -21,6 +21,7 @@ const statusLabel = { pending: "Pendente", in_progress: "Em andamento", complete
 export async function mountTasks(root) {
   let currentFilter = "active";
   let tasks = [];
+  let projects = [];
   let editingId = null;
 
   root.innerHTML = `
@@ -46,6 +47,7 @@ export async function mountTasks(root) {
           <div class="task-form-grid">
             <div><label for="task-priority">Prioridade</label><select id="task-priority" class="field"><option value="low">Baixa</option><option value="medium" selected>Média</option><option value="high">Alta</option><option value="urgent">Urgente</option></select></div>
             <div><label for="task-due">Prazo</label><input id="task-due" class="field" type="datetime-local"></div>
+            <div class="task-project-field"><label for="task-project">Projeto vinculado</label><select id="task-project" class="field"><option value="">Sem projeto</option></select></div>
           </div>
           <p id="task-form-message" class="message" role="status"></p>
           <div class="task-form-actions"><button type="button" class="button button-outline" data-action="close">Cancelar</button><button type="submit" class="button button-gold"><span id="task-save-label">Salvar tarefa</span></button></div>
@@ -81,9 +83,13 @@ export async function mountTasks(root) {
 
   async function load() {
     list.innerHTML = '<p class="tasks-empty">Atualizando tarefas...</p>';
-    const { data, error } = await supabase.from("pos_tasks")
-      .select("id,title,description,status,priority,due_at,completed_at,created_at")
-      .order("created_at", { ascending: false });
+    const [taskResult,projectResult] = await Promise.all([
+      supabase.from("pos_tasks").select("id,title,description,status,priority,due_at,completed_at,created_at,project_id").order("created_at", { ascending: false }),
+      supabase.from("pos_projects").select("id,name").order("name")
+    ]);
+    const { data, error } = taskResult;
+    if (projectResult.error) { list.innerHTML = `<div class="tasks-error">Não foi possível carregar os projetos: ${escapeHTML(projectResult.error.message)}</div>`; return; }
+    projects = projectResult.data || [];
     if (error) {
       list.innerHTML = `<div class="tasks-error">Não foi possível carregar as tarefas: ${escapeHTML(error.message)}</div>`;
       root.querySelector("#tasks-count").textContent = "Falha ao carregar";
@@ -103,6 +109,8 @@ export async function mountTasks(root) {
     root.querySelector("#task-description").value = task?.description || "";
     root.querySelector("#task-priority").value = task?.priority || "medium";
     root.querySelector("#task-due").value = dateForInput(task?.due_at);
+    root.querySelector("#task-project").innerHTML = `<option value="">Sem projeto</option>` + projects.map(project => `<option value="${project.id}">${escapeHTML(project.name)}</option>`).join("");
+    root.querySelector("#task-project").value = task?.project_id || "";
     dialog.showModal();
   }
 
@@ -158,6 +166,7 @@ export async function mountTasks(root) {
       title,
       description: root.querySelector("#task-description").value.trim() || null,
       priority: root.querySelector("#task-priority").value,
+      project_id: root.querySelector("#task-project").value || null,
       due_at: root.querySelector("#task-due").value
         ? new Date(root.querySelector("#task-due").value).toISOString()
         : null
