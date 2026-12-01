@@ -217,7 +217,8 @@ export async function mountStudies(root) {
       $("#st-list").innerHTML = '<p class="study-feedback error">Não foi possível carregar os dados. Atualize a página e tente novamente.</p>';
       return;
     }
-    subjects = subjectResult.data || [];\n    if (typeof refreshMaterialSubjects === "function") refreshMaterialSubjects();
+    subjects = subjectResult.data || [];
+    if (typeof refreshMaterialSubjects === "function") refreshMaterialSubjects();
     sessions = sessionResult.data || [];
     const selected = $("#st-subject").value;
     $("#st-subject").innerHTML = subjects.length ? '<option value="">Selecione uma disciplina</option>'+subjects.map(s=>'<option value="'+s.id+'">'+esc(s.name)+'</option>').join("") : '<option value="">Cadastre uma disciplina primeiro</option>';
