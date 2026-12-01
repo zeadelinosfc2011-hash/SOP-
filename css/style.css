@@ -664,3 +664,21 @@ a { color: inherit; text-decoration: none; }
   .workspace-toolbar { align-items:flex-start; flex-direction:column; }
   .workspace-toolbar input { width:100%; }
 }
+
+
+/* Histórico expansível das atualizações importantes do SOP */
+.updates-disclosure { margin-top:18px; border-top:1px solid rgba(214,179,106,.16); }
+.updates-disclosure summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:17px 2px; cursor:pointer; list-style:none; }
+.updates-disclosure summary::-webkit-details-marker { display:none; }
+.updates-disclosure summary>span:first-child { display:grid; gap:5px; }
+.updates-disclosure summary b { color:#f1e4c6; font:700 14px Manrope,sans-serif; }
+.updates-disclosure summary small { color:#91a3b9; font-size:10px; line-height:1.5; }
+.updates-toggle { color:var(--gold-bright); font-size:22px; transition:transform .2s; }
+.updates-disclosure:not([open]) .updates-toggle { transform:rotate(-90deg); }
+.updates-list { display:grid; gap:14px; padding:2px 0 4px; }
+.update-entry { padding:0 0 13px 14px; border-left:2px solid rgba(214,179,106,.45); }
+.update-date { color:var(--gold); font-size:9px; font-weight:800; letter-spacing:.13em; }
+.update-entry h4 { margin:7px 0 5px; color:#eef2f7; font:650 13px Manrope,sans-serif; }
+.update-entry p,.updates-policy { margin:0; color:#9aabc0; font-size:10px; line-height:1.7; }
+.updates-policy { padding-top:11px; border-top:1px solid rgba(255,255,255,.06); }
+@media(max-width:620px) { .updates-disclosure summary { padding:15px 0; } .updates-entry p { font-size:10px; } }
