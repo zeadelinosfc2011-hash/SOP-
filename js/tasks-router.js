@@ -4,6 +4,7 @@ import { mountProfile } from "./modules/profile.js";
 import { mountStudies } from "./modules/studies.js";
 import { mountDashboardMetrics } from "./dashboard-metrics.js";
 import { supabase } from "./supabase.js";
+import { mountWorkspace } from "./modules/workspace.js";
 const content = document.querySelector(".dashboard-content");
 const heading = document.querySelector("#page-heading");
 const overviewMarkup = content.innerHTML;
@@ -25,6 +26,11 @@ document.addEventListener("click", async (event) => {
   if (section === "studies") {
     content.innerHTML = '<div id="studies-module-root"></div>';
     await mountStudies(content.querySelector("#studies-module-root"));
+    return;
+  }
+  if (["agenda", "projects", "goals", "finance", "notes"].includes(section)) {
+    content.innerHTML = '<div id="workspace-module-root"></div>';
+    await mountWorkspace(content.querySelector("#workspace-module-root"), section);
     return;
   }
   if (section === "tasks") {
