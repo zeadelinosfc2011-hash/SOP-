@@ -43,7 +43,7 @@ export async function mountWorkspace(root, section) {
   function render(){
     const term=host.querySelector("#ws-search").value.toLocaleLowerCase("pt-BR"),shown=rows.filter(r=>JSON.stringify(r).toLocaleLowerCase("pt-BR").includes(term));
     host.querySelector("#ws-count").textContent=shown.length+" registro(s)";
-    if(section==="finance"){const inc=rows.filter(r=>r.kind==="income").reduce((a,r)=>a+Number(r.amount),0),out=rows.filter(r=>r.kind==="expense").reduce((a,r)=>a+Number(r.amount),0);host.querySelector("#ws-summary").innerHTML='<article><small>Receitas</small><b>'+formatBRL(inc)+'</b></article><article><small>Despesas</small><b>'+formatBRL(out)+'</b></article><article><small>Saldo</small><b>'+formatBRL(inc-out)+'</b></article>';}
+    if(section==="finance"){const inc=rows.filter(r=>r.kind==="income").reduce((a,r)=>a+Number(r.amount),0),out=rows.filter(r=>r.kind==="expense").reduce((a,r)=>a+Number(r.amount),0);host.querySelector("#ws-summary").innerHTML='<article><small>Receitas</small><b>'+formatBRL(inc)+'</b></article><article><small>Despesas</small><b>'+formatBRL(out)+'</b></article><article><small>Saldo</small><b>'+formatBRL(inc-out)+'</b></article><button type="button" class="button button-outline" data-action="new-category">＋ Categoria</button>';}
     else host.querySelector("#ws-summary").innerHTML='<article><small>Total de registros</small><b>'+rows.length+'</b></article>';
     if(!shown.length){list.innerHTML='<div class="tasks-empty"><h3>Nenhum registro encontrado</h3><p>Use Adicionar para começar.</p></div>';return;}
     list.innerHTML=shown.map(r=>{
@@ -60,7 +60,7 @@ export async function mountWorkspace(root, section) {
   host.addEventListener("click",async e=>{
     const b=e.target.closest("[data-action]");if(!b)return;
     if(b.dataset.action==="new")return open();
-    if(b.dataset.action==="close")return dialog.close();
+    if(b.dataset.action==="close")return dialog.close();\n    if(b.dataset.action==="new-category"){const name=prompt("Nome da categoria");if(!name?.trim())return;const kind=prompt("Tipo: income para receita ou expense para despesa","expense");if(!["income","expense"].includes(kind||"")){alert("Tipo inválido.");return;}const q=await supabase.from("pos_finance_categories").insert({user_id:user.id,name:name.trim(),kind});if(q.error){alert(q.error.message);return;}await load();return;}
     const card=b.closest("[data-id]"),r=rows.find(x=>x.id===card?.dataset.id);if(!r)return;
     if(b.dataset.action==="edit")return open(r);
     if(b.dataset.action==="delete"){if(!confirm("Excluir este registro?"))return;b.disabled=true;const q=await supabase.from(c.table).delete().eq("id",r.id);if(q.error){alert(q.error.message);b.disabled=false;return;}await load();}
