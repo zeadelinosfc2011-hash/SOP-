@@ -5,7 +5,7 @@ const PAGE_SIZE = 500;
 const MAX_VISIBLE_RESULTS = 120;
 const AREA_LABELS = { all:"Tudo", tasks:"Tarefas", studies:"Estudos", projects:"Projetos", agenda:"Calendário", goals:"Objetivos", habits:"Hábitos", finance:"Finanças", notes:"Anotações", account:"Perfil" };
 const AREA_ICONS = { tasks:"✓", studies:"∑", projects:"◇", agenda:"▦", goals:"◎", habits:"↻", finance:"↗", notes:"▤", account:"J" };
-const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const STATUS_LABELS = { pending:"Pendente", in_progress:"Em andamento", completed:"Concluído", cancelled:"Cancelado", planned:"Planejado", active:"Ativo", paused:"Pausado", archived:"Arquivado" };\nconst PRIORITY_LABELS = { low:"Baixa prioridade", medium:"Média prioridade", high:"Alta prioridade", urgent:"Urgente" };\nconst KIND_LABELS = { income:"Receita", expense:"Despesa", daily:"Diário", weekly:"Semanal", custom:"Personalizado", personal:"Pessoal", business:"Empresarial", solo:"Individual", group:"Em grupo" };\nconst localized = (value, labels = STATUS_LABELS) => labels[value] || value || "";\nconst esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const dateTime = value => {
   if (!value) return "";
   const date = new Date(value);
@@ -111,23 +111,23 @@ async function loadIndex(user) {
     const project = projects.get(row.project_id);
     docs.push(makeDocument("tasks","tasks",row,row.title,row.description,[row.status,row.priority,dateTime(row.due_at),project?.name].filter(Boolean).join(" · ")));
   }
-  for (const row of byKey.projects || []) docs.push(makeDocument("projects","projects",row,row.name,[row.description,row.objective].filter(Boolean).join(" · "),[row.status,row.project_type,row.work_mode,dateOnly(row.start_date),dateOnly(row.target_date),brl(row.budget_amount)].filter(Boolean).join(" · ")));
+  for (const row of byKey.projects || []) docs.push(makeDocument("projects","projects",row,row.name,[row.description,row.objective].filter(Boolean).join(" · "),[localized(row.status),row.status,localized(row.project_type,KIND_LABELS),localized(row.work_mode,KIND_LABELS),dateOnly(row.start_date),dateOnly(row.target_date),brl(row.budget_amount)].filter(Boolean).join(" · ")));
   for (const row of byKey.milestones || []) {
     const project = projects.get(row.project_id);
-    docs.push(makeDocument("projects","projects",row,row.title,row.description,["Etapa",project?.name,row.status,dateOnly(row.target_date)].filter(Boolean).join(" · ")));
+    docs.push(makeDocument("projects","projects",row,row.title,row.description,["Etapa",project?.name,localized(row.status),row.status,dateOnly(row.target_date)].filter(Boolean).join(" · ")));
   }
   for (const row of byKey.agenda || []) docs.push(makeDocument("agenda","agenda",row,row.title,row.description,[dateTime(row.starts_at),dateTime(row.ends_at),row.location,row.category,row.all_day?"Dia inteiro":""].filter(Boolean).join(" · ")));
-  for (const row of byKey.goals || []) docs.push(makeDocument("goals","goals",row,row.title,row.description,[row.status,row.current_value,row.unit,row.target_value,dateOnly(row.target_date)].filter(v => v !== null && v !== undefined && v !== "").join(" · ")));
-  for (const row of byKey.habits || []) docs.push(makeDocument("habits","goals",row,row.name,row.description,[row.frequency,row.active?"Ativo":"Inativo"].join(" · ")));
+  for (const row of byKey.goals || []) docs.push(makeDocument("goals","goals",row,row.title,row.description,[localized(row.status),row.status,row.current_value,row.unit,row.target_value,dateOnly(row.target_date)].filter(v => v !== null && v !== undefined && v !== "").join(" · ")));
+  for (const row of byKey.habits || []) docs.push(makeDocument("habits","goals",row,row.name,row.description,[localized(row.frequency,KIND_LABELS),row.frequency,row.active?"Ativo":"Inativo"].join(" · ")));
   for (const row of byKey.habitEntries || []) {
     const habit = habits.get(row.habit_id);
     docs.push(makeDocument("habits","goals",row,habit?.name || "Registro de hábito",row.completed?"Concluído":"Não concluído",[dateOnly(row.entry_date),row.completed?"Concluído":"Pendente"].join(" · ")));
   }
   for (const row of byKey.finance || []) {
     const category = categories.get(row.category_id), project = projects.get(row.project_id);
-    docs.push(makeDocument("finance","finance",row,row.description,[row.kind==="income"?"Receita":"Despesa",brl(row.amount),category?.name,project?.name].filter(Boolean).join(" · "),[dateOnly(row.occurred_on),row.payment_method].filter(Boolean).join(" · ")));
+    docs.push(makeDocument("finance","finance",row,row.description,[localized(row.kind,KIND_LABELS),row.kind,brl(row.amount),category?.name,project?.name].filter(Boolean).join(" · "),[dateOnly(row.occurred_on),row.payment_method].filter(Boolean).join(" · ")));
   }
-  for (const row of byKey.financeCategories || []) docs.push(makeDocument("finance","finance",row,row.name,row.kind==="income"?"Categoria de receita":"Categoria de despesa",row.kind));
+  for (const row of byKey.financeCategories || []) docs.push(makeDocument("finance","finance",row,row.name,row.kind==="income"?"Categoria de receita":"Categoria de despesa",localized(row.kind,KIND_LABELS)));
   for (const row of byKey.notes || []) docs.push(makeDocument("notes","notes",row,row.title,row.content,[row.pinned?"Fixada":"",dateTime(row.updated_at || row.created_at)].filter(Boolean).join(" · ")));
   for (const row of byKey.subjects || []) docs.push(makeDocument("studies","studies",row,row.name,row.description,"Disciplina"));
   for (const row of byKey.sessions || []) {
@@ -170,7 +170,7 @@ export function mountGlobalSearch() {
   const input = overlay.querySelector("#global-search-input"), resultsRoot = overlay.querySelector("#global-search-results");
   const status = overlay.querySelector("#global-search-status"), filterRoot = overlay.querySelector("#global-search-filters");
   const refreshButton = overlay.querySelector("#global-search-refresh"), closeButton = overlay.querySelector("#global-search-close");
-  let index = null, activeArea = "all", activeUserId = null, loading = false, previousFocus = null;
+  let index = null, activeArea = "all", activeUserId = null, loading = false, previousFocus = null, sessionVersion = 0;
 
   function close() {
     overlay.classList.add("hidden");
@@ -222,12 +222,12 @@ export function mountGlobalSearch() {
     loading = true; refreshButton.disabled = true;
     status.textContent = "Sincronizando suas áreas de trabalho...";
     resultsRoot.innerHTML = '<div class="global-search-loading"><span class="search-spinner"></span><b>Atualizando índice</b><small>Consultando seus registros com segurança...</small></div>';
-    try { index = await loadIndex(user); activeUserId = user.id; render(); }
+    try {\n      const nextIndex = await loadIndex(user);\n      if (version !== sessionVersion) return;\n      index = nextIndex; activeUserId = user.id; render();\n    }
     catch (error) {
       console.error("SOP global search error:",error);
       status.textContent = "Não foi possível concluir a pesquisa.";
       resultsRoot.innerHTML = '<div class="global-search-empty"><h3>Falha ao sincronizar</h3><p>Verifique sua conexão e tente novamente.</p></div>';
-    } finally { loading = false; refreshButton.disabled = false; }
+    } finally { if (version === sessionVersion) { loading = false; refreshButton.disabled = false; } }
   }
   function open() {
     previousFocus = document.activeElement;
