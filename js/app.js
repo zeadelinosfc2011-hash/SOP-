@@ -99,7 +99,7 @@ function handleAuthRedirectError() {
 
   const readable = messages[errorCode] ||
     (description ? description.replace(/\+/g, " ") :
-      "Não foi possível concluir a autenticação.")
+      "Não foi possível concluir a autenticação.");
 
   window.history.replaceState(null, document.title,
     window.location.pathname + window.location.search);
