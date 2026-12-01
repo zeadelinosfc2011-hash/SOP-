@@ -771,3 +771,38 @@ button[data-section] { touch-action:manipulation; }
 .study-btn-danger:hover:not(:disabled){background:rgba(150,55,55,.22);border-color:rgba(220,110,110,.7)}
 .study-btn-danger:disabled{opacity:.55;cursor:wait}
 @media(max-width:600px){.study-history-tools{align-items:flex-end;flex-direction:column;gap:8px}.study-history-tools .study-btn{font-size:.78rem;padding:9px 11px}}
+
+/* Robustez de formulários e contenção horizontal em telas pequenas */
+html,body{max-width:100%;overflow-x:hidden}
+.dashboard,.dashboard-main,.dashboard-content,#studies-module-root,.study-module,.tasks-module,.workspace-module,.project-center,.smart-calendar,.account-module{width:100%;max-width:100%;min-width:0}
+.dashboard-main,.dashboard-content,.study-module,.study-layout,.study-main-column,.study-side-column{min-width:0}
+.study-panel,.study-hero,.study-stats,.study-session-fields,.study-add-form,.study-material-form,.workspace-fields,.project-form-grid,.task-form,.task-card,.workspace-card{min-width:0;max-width:100%}
+.study-session-fields>label,.study-add-form>label,.study-material-form>label,.workspace-field,.project-form-grid>div{min-width:0}
+.study-session-fields input,.study-session-fields select,.study-add-form input,.study-material-form input,.workspace-field input,.workspace-field select,.workspace-field textarea,.project-form-grid input,.project-form-grid select,.task-form input,.task-form select,.task-form textarea{width:100%;min-width:0;max-width:100%}
+.study-add-form .study-btn,.study-history-tools .study-btn{max-width:100%}
+.study-history-tools{min-width:0;flex-wrap:wrap;justify-content:flex-end}
+.study-history-tools .study-btn{white-space:normal}
+@media(max-width:680px){
+ .dashboard-content{padding-left:12px;padding-right:12px}
+ .dashboard-topbar{padding-left:14px;padding-right:14px;gap:8px}
+ .study-hero{gap:12px;padding:18px}
+ .study-hero-copy{min-width:0}
+ .study-hero h1{font-size:clamp(22px,6vw,30px);overflow-wrap:anywhere}
+ .study-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .study-stats article:last-child{grid-column:1/-1}
+ .study-session-fields,.study-add-form,.workspace-fields,.project-form-grid{grid-template-columns:minmax(0,1fr)}
+ .study-add-form .study-btn{width:100%}
+ .study-history-tools{align-items:flex-start;flex-direction:row;justify-content:flex-start}
+ .study-history-tools .study-btn{font-size:12px;padding:9px 12px}
+ .module-header,.project-detail-heading{flex-wrap:wrap}
+ .tasks-toolbar{align-items:stretch;flex-direction:column}
+ .task-filters{max-width:100%;overflow-x:auto}
+ .task-filter{white-space:nowrap}
+}
+@media(max-width:380px){
+ .study-hero-art{display:none}
+ .study-panel{padding:13px}
+ .study-clock{font-size:34px;letter-spacing:.02em}
+ .study-timer-controls .study-btn{flex:1 1 100%}
+ .workspace-summary,.project-kpis{grid-template-columns:1fr}
+}
