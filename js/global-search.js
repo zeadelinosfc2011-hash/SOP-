@@ -240,9 +240,9 @@ export function mountGlobalSearch() {
   }
   function open() {
     previousFocus = document.activeElement;
-    overlay.classList.remove("hidden"); document.body.classList.add("global-search-open");
+    overlay.classList.remove("hidden"); document.body.classList.add("global-search-open");\n    document.querySelector("#module-launcher-panel")?.classList.add("hidden");\n    document.querySelector("#module-launcher-button")?.setAttribute("aria-expanded","false");
     openButton.setAttribute("aria-expanded","true"); input.focus();
-    if (!index || activeUserId === null) refreshIndex(); else render();
+    if (!index || activeUserId === null || Date.now() - index.loadedAt > 120000) refreshIndex(); else render();
   }
   openButton.addEventListener("click",open);
   closeButton?.addEventListener("click",close);
