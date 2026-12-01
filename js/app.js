@@ -79,7 +79,31 @@ function showAuth() {
 }
 
 function redirectTarget() {
+  // Usa a mesma origem em que o SOP foi aberto. Essa URL precisa estar
+  // cadastrada na lista de Redirect URLs do Supabase Auth.
   return window.location.origin + window.location.pathname;
+}
+
+function handleAuthRedirectError() {
+  const params = new URLSearchParams(window.location.hash.slice(1));
+  const errorCode = params.get("error_code");
+  const description = params.get("error_description");
+
+  if (!errorCode && !description) return;
+
+  const messages = {
+    access_denied: "A confirmação não foi concluída. Tente novamente.",
+    otp_expired: "Este link expirou ou já foi utilizado. Solicite um novo e-mail.",
+    flow_state_expired: "A sessão de confirmação expirou. Inicie o processo novamente."
+  };
+
+  const readable = messages[errorCode] ||
+    (description ? decodeURIComponent(description.replace(/\\+/g, " ")).replace(/\+/g, " ") :
+      "Não foi possível concluir a autenticação.");
+
+  window.history.replaceState(null, document.title,
+    window.location.pathname + window.location.search);
+  setMessage(readable, "error");
 }
 
 loginTab.addEventListener("click", () => setAuthMode("login"));
@@ -283,3 +307,4 @@ if (session?.user) showDashboard(session.user);
 else showAuth();
 
 setAuthMode("login");
+handleAuthRedirectError();
