@@ -1,0 +1,33 @@
+/* Central de funcionalidades / navegação rápida */
+.module-launcher-wrap{position:relative;z-index:30}
+.module-launcher-trigger{width:44px;height:44px;display:grid;place-items:center;gap:0;border:1px solid rgba(214,179,106,.42);border-radius:12px;background:linear-gradient(145deg,rgba(214,179,106,.17),rgba(214,179,106,.07));color:#f0d18b;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+.module-launcher-trigger:hover,.module-launcher-trigger[aria-expanded=true]{transform:translateY(-1px);border-color:rgba(240,209,139,.8);background:rgba(214,179,106,.2)}
+.module-launcher-trigger>span{font-size:27px;font-weight:300;line-height:22px}
+.module-launcher-trigger small{font-size:7px;font-weight:700;letter-spacing:.04em}
+.module-launcher-panel{position:absolute;top:calc(100% + 13px);right:-54px;width:min(390px,calc(100vw - 28px));max-height:min(650px,calc(100vh - 115px));overflow:auto;padding:19px;border:1px solid rgba(214,179,106,.28);border-radius:16px;background:linear-gradient(155deg,#102946,#081a30 78%);box-shadow:0 22px 65px rgba(0,0,0,.48);animation:moduleLauncherIn .18s ease-out}
+.module-launcher-panel.hidden{display:none}
+.module-launcher-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:15px}
+.module-launcher-heading h3{margin:6px 0 4px;color:#f2e5c8;font:700 19px Manrope,sans-serif}
+.module-launcher-heading p{margin:0;color:#91a4ba;font-size:10px;line-height:1.5}
+.module-launcher-close{width:30px;height:30px;flex:0 0 30px;border:1px solid rgba(177,194,214,.17);border-radius:8px;background:rgba(255,255,255,.04);color:#b9c7d6;font-size:20px;cursor:pointer}
+.module-launcher-search-label{display:block;margin:0 0 7px;color:#aebed0;font-size:10px;font-weight:700}
+.module-launcher-search{width:100%;height:40px;padding:0 12px;border:1px solid rgba(177,194,214,.2);border-radius:9px;outline:none;background:#07182c;color:#f3f6fa;font:400 11px "DM Sans",sans-serif}
+.module-launcher-search:focus{border-color:rgba(214,179,106,.65);box-shadow:0 0 0 3px rgba(214,179,106,.09)}
+.module-launcher-search::placeholder{color:#71839b}
+.module-launcher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}
+.module-launcher-item{min-width:0;min-height:83px;padding:11px;display:grid;grid-template-columns:25px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:8px;row-gap:4px;border:1px solid rgba(177,194,214,.12);border-radius:10px;background:rgba(255,255,255,.025);text-align:left;cursor:pointer;transition:border-color .16s,background .16s,transform .16s}
+.module-launcher-item:hover,.module-launcher-item:focus-visible{transform:translateY(-1px);border-color:rgba(214,179,106,.42);background:rgba(214,179,106,.08);outline:none}
+.module-launcher-item>span{grid-row:1/3;width:25px;height:25px;display:grid;place-items:center;border-radius:7px;background:rgba(214,179,106,.12);color:#e6c77f;font-size:14px}
+.module-launcher-item b{min-width:0;color:#e8edf4;font-size:10px;line-height:1.35}
+.module-launcher-item small{min-width:0;color:#879bb2;font-size:8px;line-height:1.4}
+.module-launcher-empty{padding:18px 8px;color:#9aabc0;text-align:center;font-size:10px}
+.module-launcher-footer{display:flex;align-items:center;gap:6px;margin-top:14px;padding-top:11px;border-top:1px solid rgba(177,194,214,.1);color:#8195ad;font-size:9px}
+.module-launcher-footer kbd{margin-left:auto;padding:3px 6px;border:1px solid rgba(177,194,214,.2);border-radius:4px;color:#c4d0dd;font:inherit}
+@keyframes moduleLauncherIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:680px){
+ .module-launcher-trigger{width:42px;height:42px}
+ .module-launcher-panel{position:fixed;top:82px;right:12px;width:min(390px,calc(100vw - 24px));max-height:calc(100dvh - 165px);padding:16px}
+ .topbar-actions{gap:9px}
+}
+@media(max-width:380px){.module-launcher-panel{right:8px;width:calc(100vw - 16px)}.module-launcher-grid{gap:6px}.module-launcher-item{padding:9px;min-height:78px}}
+@media(prefers-reduced-motion:reduce){.module-launcher-panel{animation:none}.module-launcher-trigger,.module-launcher-item{transition:none}}
