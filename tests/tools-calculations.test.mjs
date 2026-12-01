@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {evaluateExpression,convertUnit,calculateTurningRpm,calculateFeedRate,calculateMillingFeed,calculateTorque,calculateOhmsLaw,calculateEquivalentResistance} from '../js/tools/calculations.mjs';
+test('precedência e parênteses',()=>assert.equal(evaluateExpression('2+3*(4-1)'),11));
+test('funções trigonométricas em graus e constantes',()=>assert.ok(Math.abs(evaluateExpression('sin(30)+sqrt(81)+pi')-12.641592653589793)<1e-12));
+test('bloqueia tokens e divisão por zero',()=>{assert.throws(()=>evaluateExpression('alert(1)'),/não reconhecida/i);assert.throws(()=>evaluateExpression('5/0'),/zero/i);});
+test('conversões de comprimento',()=>{assert.equal(convertUnit(2,'km','m'),2000);assert.equal(convertUnit(25.4,'mm','in'),1);});
+test('conversão de temperatura',()=>{assert.equal(convertUnit(0,'C','F'),32);assert.equal(convertUnit(32,'F','C'),0);});
+test('rotação de torneamento',()=>assert.ok(Math.abs(calculateTurningRpm(100,50)-636.6197723675814)<1e-10));
+test('avanço de torneamento',()=>assert.equal(calculateFeedRate(.2,500),100));
+test('avanço de fresamento',()=>assert.equal(calculateMillingFeed(.08,4,1200),384));
+test('torque',()=>assert.equal(calculateTorque(5,1000),47.75));
+test('lei de Ohm',()=>assert.deepEqual(calculateOhmsLaw({voltage:12,resistance:6}),{voltage:12,current:2,resistance:6,power:24}));
+test('resistências equivalentes',()=>{assert.equal(calculateEquivalentResistance([10,20,30]),60);assert.equal(calculateEquivalentResistance([10,10],'parallel'),5);});
