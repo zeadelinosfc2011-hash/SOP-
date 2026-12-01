@@ -37,7 +37,7 @@ export async function mountStudies(root) {
   root.innerHTML = [
     '<section class="study-module">',
     '<header class="study-hero"><div class="study-hero-copy"><span class="study-kicker">APRENDIZADO INTENCIONAL</span><h1>Estude para compreender.<br><em>Evolua para aplicar.</em></h1><p>Organize disciplinas, pratique com método e acompanhe seu desenvolvimento.</p></div><div class="study-hero-art" aria-hidden="true"><span>∑</span><i>APRENDER</i><b>01</b></div></header>',
-    '<section class="study-stats"><article><span>Tempo acumulado</span><strong id="st-total">0h 00min</strong><small>Tempo registrado</small></article><article><span>Sessões concluídas</span><strong id="st-count">0</strong><small>Blocos de aprendizagem</small></article><article><span>Disciplinas</span><strong id="st-subjects">0</strong><small>Áreas em desenvolvimento</small></article></section>',
+    '<section class="study-stats"><article><span>Tempo acumulado</span><strong id="st-total">0s</strong><small>Tempo registrado</small></article><article><span>Sessões concluídas</span><strong id="st-count">0</strong><small>Blocos de aprendizagem</small></article><article><span>Disciplinas</span><strong id="st-subjects">0</strong><small>Áreas em desenvolvimento</small></article></section>',
     '<nav class="study-main-tabs" role="tablist" aria-label="Seções de estudo"><button type="button" class="active" data-study-tab="sessions" role="tab" aria-selected="true">Meu espaço de estudo</button><button type="button" data-study-tab="materials" role="tab" aria-selected="false">Fotos e arquivos</button></nav>',
     '<div class="study-layout"><div class="study-main-column">',
     '<section class="study-panel study-focus-panel"><div class="study-section-heading"><div><span class="study-kicker">SALA DE FOCO</span><h2>Sessão de estudo</h2><p>Escolha uma disciplina e registre seu progresso.</p></div><span class="study-live-dot" id="st-status">● PRONTO</span></div>',
@@ -99,10 +99,12 @@ export async function mountStudies(root) {
   function elapsedSeconds() { return Math.floor((elapsedMs + (running && startedAt ? Date.now() - startedAt : 0)) / 1000); }
   function formatDuration(totalSeconds) {
     const seconds = Math.max(0, Math.floor(Number(totalSeconds) || 0));
-    const hours = Math.floor(seconds / 3600), minutes = Math.floor((seconds % 3600) / 60), remainder = seconds % 60;
-    if (hours) return hours + "h " + String(minutes).padStart(2,"0") + "min";
-    if (minutes) return minutes + "min " + remainder + "s";
-    return remainder + "s";
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const remainder = seconds % 60;
+    if (hours > 0) return hours + "h " + String(minutes).padStart(2,"0") + "min " + String(remainder).padStart(2,"0") + "s";
+    if (minutes > 0) return minutes + "min " + String(remainder).padStart(2,"0") + "s";
+    return seconds + "s";
   }
   function updateClock() {
     const seconds = elapsedSeconds();
