@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css?v=20261201-site-audit-2">
-  <link rel="stylesheet" href="./css/module-launcher.css?v=20261201-1">
+  <link rel="stylesheet" href="./css/module-launcher.css?v=20261201-1">\n  <link rel="stylesheet" href="./css/global-search.css?v=20261201-1">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -116,6 +116,30 @@
             <button class="avatar avatar-button" id="profile-button" data-section="account" type="button" aria-label="Minha conta">J</button>
           </div>
         </header>
+        <section id="global-search-overlay" class="global-search-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="global-search-title" tabindex="-1">
+          <div class="global-search-dialog">
+            <header class="global-search-topline">
+              <div><span class="global-search-brandmark" aria-hidden="true">⌕</span><div><span class="eyebrow">SOP · BUSCA UNIFICADA</span><h2 id="global-search-title">Pesquisar em todo o sistema</h2></div></div>
+              <div class="global-search-top-actions"><button id="global-search-refresh" class="global-search-icon-button" type="button" aria-label="Atualizar índice" title="Atualizar índice">↻</button><button id="global-search-close" class="global-search-icon-button" type="button" aria-label="Fechar pesquisa">×</button></div>
+            </header>
+            <label class="global-search-field-wrap" for="global-search-input"><span class="global-search-field-icon" aria-hidden="true">⌕</span><input id="global-search-input" class="global-search-field" type="search" placeholder="Busque matérias, registros, horários, valores..." autocomplete="off" spellcheck="false"><kbd>ESC</kbd></label>
+            <span class="global-search-filter-label">Filtrar por área</span>
+            <nav id="global-search-filters" class="global-search-filters" aria-label="Filtrar resultados">
+              <button class="global-search-filter active" type="button" data-area-filter="all" aria-pressed="true">Tudo</button>
+              <button class="global-search-filter" type="button" data-area-filter="tasks" aria-pressed="false">Tarefas</button>
+              <button class="global-search-filter" type="button" data-area-filter="studies" aria-pressed="false">Estudos</button>
+              <button class="global-search-filter" type="button" data-area-filter="projects" aria-pressed="false">Projetos</button>
+              <button class="global-search-filter" type="button" data-area-filter="agenda" aria-pressed="false">Calendário</button>
+              <button class="global-search-filter" type="button" data-area-filter="goals" aria-pressed="false">Objetivos</button>
+              <button class="global-search-filter" type="button" data-area-filter="habits" aria-pressed="false">Hábitos</button>
+              <button class="global-search-filter" type="button" data-area-filter="finance" aria-pressed="false">Finanças</button>
+              <button class="global-search-filter" type="button" data-area-filter="notes" aria-pressed="false">Anotações</button>
+              <button class="global-search-filter" type="button" data-area-filter="account" aria-pressed="false">Perfil</button>
+            </nav>
+            <div id="global-search-results" class="global-search-results" aria-live="polite"><div class="global-search-welcome"><span class="global-search-orbit">⌕</span><h3>O que você procura?</h3><p>Pesquise em todas as áreas do seu espaço.</p></div></div>
+            <footer class="global-search-footer"><span id="global-search-status">A pesquisa consulta suas áreas de trabalho</span><div><kbd>Ctrl</kbd><kbd>K</kbd><span>abrir</span><kbd>ESC</kbd><span>fechar</span></div></footer>
+          </div>
+        </section>
         <div class="dashboard-content">
           <section class="welcome-banner">
             <div><span class="eyebrow light-eyebrow">UM NOVO DIA, NOVAS POSSIBILIDADES</span><h1 id="welcome-title">Vamos avançar?</h1><p>Organize suas prioridades e transforme intenção em ação.</p></div>
