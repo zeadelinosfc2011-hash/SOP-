@@ -6,7 +6,8 @@ import { mountDashboardMetrics } from "./dashboard-metrics.js";
 import { supabase } from "./supabase.js";
 import { mountWorkspace } from "./modules/workspace.js";
 import { mountCalendar } from "./modules/calendar.js";
-import { mountProjects } from "./modules/projects.js";\nimport { mountGlobalSearch } from "./global-search.js";
+import { mountProjects } from "./modules/projects.js";
+import { mountGlobalSearch } from "./global-search.js";
 const content = document.querySelector(".dashboard-content");
 const heading = document.querySelector("#page-heading");
 const overviewMarkup = content.innerHTML;
@@ -133,4 +134,7 @@ document.addEventListener("keydown", event => {
 supabase.auth.onAuthStateChange((event, session) => {
   if (session) Promise.resolve().then(() => Promise.all([mountWeeklyReflection(), mountDashboardMetrics()]));
 });
-\n\n// Pesquisa global independente das seções, com navegação pelo roteador existente.\nmountGlobalSearch();\n
+
+
+// Pesquisa global independente das seções, com navegação pelo roteador existente.
+mountGlobalSearch();
