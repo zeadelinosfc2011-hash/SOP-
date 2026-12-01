@@ -255,3 +255,18 @@ a { color: inherit; text-decoration: none; }
   .task-form { padding:19px; }
   .task-form-grid { grid-template-columns:1fr; }
 }
+
+
+/* Reflexão semanal */
+.weekly-reflection { margin-bottom:16px; background:linear-gradient(145deg,rgba(20,48,80,.94),rgba(9,28,51,.96)); border-color:rgba(214,179,106,.2); }
+.weekly-period { color:var(--muted-2); font-size:10px; white-space:nowrap; }
+.weekly-content { min-height:105px; padding:18px 2px 8px; }
+.weekly-quote-mark { height:30px; color:var(--gold); font:700 48px Georgia,serif; line-height:1; }
+.weekly-content blockquote { margin:7px 0 0; color:var(--white); font:600 clamp(17px,2.2vw,23px)/1.5 Manrope,sans-serif; letter-spacing:-.025em; white-space:pre-wrap; overflow-wrap:anywhere; }
+.weekly-author { margin:10px 0 0; color:var(--gold-bright); font-size:11px; }
+.weekly-muted { color:var(--muted); font-size:12px; line-height:1.7; }
+.weekly-thought { margin-top:19px; padding:14px 15px; border-left:2px solid var(--gold); background:rgba(255,255,255,.035); }
+.weekly-thought p { margin:8px 0 0; color:#b9c6d6; font-size:12px; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere; }
+.weekly-edit { min-height:38px; padding:0 13px; color:var(--gold-bright); font-size:11px; }
+.weekly-dialog { width:min(520px,calc(100% - 28px)); }
+.weekly-dialog .task-textarea { min-height:82px; }
