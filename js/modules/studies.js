@@ -196,7 +196,9 @@ export async function mountStudies(root) {
       $("#st-description").value = "";
       await loadData();
     } catch (error) {
-      message(error?.message || "Não foi possível adicionar a disciplina. Verifique os dados e tente novamente.", true);
+      console.error("SOP study subject insert error:", error);
+      const duplicate = error?.code === "23505";
+      message(duplicate ? "Esta disciplina já está cadastrada." : (error?.message || "Não foi possível adicionar a disciplina. Verifique os dados e tente novamente."), true);
     } finally {
       button.disabled = false;
     }
@@ -221,6 +223,7 @@ export async function mountStudies(root) {
   });
 
   $("#st-clear-history").addEventListener("click", async () => {
+    if (running) { message("Pause ou conclua a sessão atual antes de limpar o histórico.", true); return; }
     if (!sessions.length) { message("O histórico já está vazio."); return; }
     if (!confirm("Apagar todas as sessões e zerar as estatísticas? Disciplinas e arquivos serão preservados. Esta ação não pode ser desfeita.")) return;
     const button = $("#st-clear-history"); button.disabled = true;
