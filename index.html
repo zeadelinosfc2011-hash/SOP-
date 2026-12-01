@@ -3,15 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="SOP — Sistema Operacional Pessoal">
-  <title>SOP | Sistema Operacional Pessoal</title>
+  <meta name="theme-color" content="#07182f">
+  <meta name="description" content="SOP — Sistema Operacional Pessoal. Organize sua rotina, estudos e projetos em um só lugar.">
+  <title>SOP — Sistema Operacional Pessoal</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="SOP início"><span class="brand-symbol">S</span><span class="brand-name">SOP<span>.</span></span></a>
+    <span class="topbar-label">PERSONAL OPERATING SYSTEM</span>
+    <button id="signout-button" class="button button-outline button-small hidden" type="button">Sair da conta</button>
+  </header>
+
   <main>
-    <h1>SOP</h1>
-    <p>Sistema Operacional Pessoal</p>
-    <p>Estrutura inicial criada. A interface e a autenticação serão adicionadas nas próximas etapas.</p>
+    <section id="auth-view" class="auth-layout">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> ORGANIZAÇÃO COM INTENÇÃO</span>
+        <h1>Transforme seus planos<br>em <span>progresso real.</span></h1>
+        <p class="hero-description">Um ambiente para organizar sua rotina, desenvolver ideias e acompanhar o que realmente importa.</p>
+        <div class="hero-points">
+          <div><span class="point-icon">01</span><span><b>Clareza</b><small>Enxergue suas prioridades.</small></span></div>
+          <div><span class="point-icon">02</span><span><b>Consistência</b><small>Construa progresso todos os dias.</small></span></div>
+          <div><span class="point-icon">03</span><span><b>Direção</b><small>Conecte tarefas aos seus objetivos.</small></span></div>
+        </div>
+        <div class="hero-footnote"><span class="gold-line"></span> SEU TEMPO. SEUS PROJETOS. SUA DIREÇÃO.</div>
+      </div>
+
+      <section class="auth-card" aria-labelledby="auth-title">
+        <div class="card-emblem">S<span>.</span></div>
+        <div class="auth-tabs" role="tablist" aria-label="Acesso à conta">
+          <button class="auth-tab active" id="login-tab" type="button" role="tab" aria-selected="true">Entrar</button>
+          <button class="auth-tab" id="signup-tab" type="button" role="tab" aria-selected="false">Criar conta</button>
+        </div>
+        <div class="auth-heading">
+          <span class="eyebrow" id="auth-kicker">ÁREA EXCLUSIVA</span>
+          <h2 id="auth-title">Bem-vindo de volta.</h2>
+          <p id="auth-description">Acesse seu espaço pessoal e continue de onde parou.</p>
+        </div>
+        <form id="auth-form">
+          <div id="name-field-wrap" class="field-wrap hidden">
+            <label for="display-name">Nome</label>
+            <input id="display-name" class="field" type="text" autocomplete="name" placeholder="Como podemos chamar você?">
+          </div>
+          <div class="field-wrap">
+            <label for="email">E-mail</label>
+            <input id="email" class="field" type="email" autocomplete="email" placeholder="voce@email.com" required>
+          </div>
+          <div class="field-wrap">
+            <label for="password">Senha</label>
+            <input id="password" class="field" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres" minlength="8" required>
+          </div>
+          <button id="submit-button" class="button button-gold button-full" type="submit"><span>Entrar na minha conta</span><b>→</b></button>
+        </form>
+        <button id="forgot-button" class="text-button" type="button">Esqueci minha senha</button>
+        <p id="auth-message" class="message" role="status" aria-live="polite"></p>
+        <div class="card-divider"></div>
+        <p class="security-note"><span class="secure-dot">●</span> Autenticação segura <span>·</span> Supabase</p>
+      </section>
+    </section>
+
+    <section id="dashboard-view" class="dashboard hidden">
+      <aside class="sidebar">
+        <a class="brand sidebar-brand" href="./"><span class="brand-symbol">S</span><span class="brand-name">SOP<span>.</span></span></a>
+        <span class="sidebar-caption">ESPAÇO DE TRABALHO</span>
+        <nav class="side-nav" aria-label="Navegação principal">
+          <button class="nav-item active" data-section="overview"><span>⌂</span> Visão geral</button>
+          <button class="nav-item" data-section="tasks"><span>✓</span> Tarefas</button>
+          <button class="nav-item" data-section="agenda"><span>▦</span> Agenda</button>
+          <button class="nav-item" data-section="studies"><span>⌘</span> Estudos</button>
+          <button class="nav-item" data-section="projects"><span>◇</span> Projetos</button>
+          <button class="nav-item" data-section="goals"><span>◎</span> Objetivos e hábitos</button>
+          <button class="nav-item" data-section="finance"><span>↗</span> Finanças</button>
+          <button class="nav-item" data-section="notes"><span>▤</span> Anotações</button>
+        </nav>
+        <div class="sidebar-bottom"><div class="sidebar-rule"></div><div class="user-mini"><span class="avatar" id="user-avatar">S</span><span><b id="sidebar-user-name">Minha conta</b><small>Área pessoal</small></span></div></div>
+      </aside>
+
+      <div class="dashboard-main">
+        <header class="dashboard-topbar">
+          <div><span class="eyebrow">SEU CENTRO DE COMANDO</span><h2 id="page-heading">Visão geral</h2></div>
+          <div class="topbar-actions"><span class="today-pill" id="today-label"></span><button class="avatar avatar-button" id="profile-button" type="button" aria-label="Perfil do usuário">S</button></div>
+        </header>
+        <div class="dashboard-content">
+          <section class="welcome-banner">
+            <div><span class="eyebrow light-eyebrow">UM NOVO DIA, NOVAS POSSIBILIDADES</span><h1 id="welcome-title">Vamos avançar?</h1><p>Organize suas prioridades e transforme intenção em ação.</p></div>
+            <div class="banner-seal"><span>S</span><small>FOCO · MÉTODO · EVOLUÇÃO</small></div>
+          </section>
+          <section class="metrics-grid" aria-label="Resumo pessoal">
+            <article class="metric-card"><span class="metric-label">Tarefas em aberto</span><strong>—</strong><small>Seu próximo passo começa aqui</small><span class="metric-mark">✓</span></article>
+            <article class="metric-card"><span class="metric-label">Projetos ativos</span><strong>—</strong><small>Ideias em construção</small><span class="metric-mark">◇</span></article>
+            <article class="metric-card"><span class="metric-label">Metas em andamento</span><strong>—</strong><small>Direção para seus objetivos</small><span class="metric-mark">◎</span></article>
+          </section>
+          <section class="workspace-grid">
+            <article class="content-panel quick-panel"><div class="panel-heading"><div><span class="eyebrow">ACESSO RÁPIDO</span><h3>Seu ambiente</h3></div><span class="panel-star">✦</span></div>
+              <div class="quick-grid">
+                <button class="quick-item" data-section="tasks"><span class="quick-icon">✓</span><b>Tarefas</b><small>Prioridades e entregas</small></button>
+                <button class="quick-item" data-section="agenda"><span class="quick-icon">▦</span><b>Agenda</b><small>Eventos e compromissos</small></button>
+                <button class="quick-item" data-section="studies"><span class="quick-icon">⌘</span><b>Estudos</b><small>Aprendizado e sessões</small></button>
+                <button class="quick-item" data-section="projects"><span class="quick-icon">◇</span><b>Projetos</b><small>Planos em desenvolvimento</small></button>
+                <button class="quick-item" data-section="goals"><span class="quick-icon">◎</span><b>Objetivos</b><small>Hábitos e evolução</small></button>
+                <button class="quick-item" data-section="finance"><span class="quick-icon">↗</span><b>Finanças</b><small>Controle e planejamento</small></button>
+              </div>
+            </article>
+            <article class="content-panel focus-card"><span class="eyebrow">PRINCÍPIO DO SOP</span><div class="focus-quote">“</div><h3>Conhecimento amplia o poder. Sabedoria orienta seu uso.</h3><p>Construa um sistema que sirva aos seus objetivos — não o contrário.</p><span class="gold-line"></span><small>FOCO NO QUE TEM VALOR</small></article>
+          </section>
+          <section class="bottom-note"><span class="bottom-mark">S.</span><span>Seu sistema, seu ritmo.</span><span class="bottom-version">SOP · AMBIENTE PESSOAL</span></section>
+        </div>
+      </div>
+    </section>
   </main>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>
