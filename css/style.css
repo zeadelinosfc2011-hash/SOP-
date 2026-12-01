@@ -630,3 +630,37 @@ a { color: inherit; text-decoration: none; }
   .banner-seal { display: none; }
   .dashboard-content { padding-right: 12px; padding-left: 12px; }
 }
+
+
+/* Módulos de trabalho: Agenda, Projetos, Objetivos, Finanças e Anotações */
+.workspace-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:0 0 14px; }
+.workspace-summary article { display:grid; gap:7px; padding:15px; border:1px solid rgba(214,179,106,.15); border-radius:10px; background:linear-gradient(145deg,#102640,#0b1e34); }
+.workspace-summary small { color:#91a4ba; font-size:10px; }
+.workspace-summary b { color:#f2dfb2; font:700 19px Manrope,sans-serif; overflow-wrap:anywhere; }
+.workspace-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:14px 0; }
+.workspace-toolbar input { width:min(100%,360px); }
+.workspace-toolbar span { color:#9aabc0; font-size:10px; }
+.workspace-content { display:grid; gap:10px; }
+.workspace-card { display:flex; align-items:center; justify-content:space-between; gap:14px; min-width:0; padding:16px; border:1px solid rgba(177,194,214,.14); border-radius:11px; background:linear-gradient(145deg,#102640,#0b1e34); }
+.workspace-card>div:first-child { min-width:0; flex:1; }
+.workspace-card h3 { margin:0 0 6px; color:#f0f3f8; font:700 14px Manrope,sans-serif; overflow-wrap:anywhere; }
+.workspace-card p { margin:0 0 7px; color:#a4b3c5; font-size:11px; line-height:1.55; overflow-wrap:anywhere; white-space:pre-wrap; }
+.workspace-card small { color:#8498af; font-size:9px; }
+.workspace-actions { display:flex; flex:0 0 auto; gap:7px; }
+.workspace-actions button { padding:7px 9px; border:1px solid rgba(214,179,106,.22); border-radius:7px; background:transparent; color:#dfc27f; font-size:10px; cursor:pointer; }
+.workspace-actions button:last-child { color:#d99b91; border-color:rgba(217,155,145,.2); }
+.workspace-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.workspace-field { display:grid; gap:7px; color:#bdc9d7; font-size:11px; font-weight:700; }
+.workspace-field input,.workspace-field select,.workspace-field textarea { width:100%; min-width:0; min-height:42px; padding:10px 12px; border:1px solid rgba(177,194,214,.2); border-radius:8px; background:#091a2d; color:#edf2f7; font:400 12px "DM Sans",sans-serif; }
+.workspace-field select { color-scheme:dark; }
+.workspace-full,.workspace-check { grid-column:1/-1; }
+.workspace-check { display:flex; align-items:center; gap:9px; color:#bdc9d7; font-size:11px; }
+.workspace-check input { accent-color:#d6b36a; }
+@media(max-width:620px) {
+  .workspace-summary { grid-template-columns:1fr 1fr; }
+  .workspace-fields { grid-template-columns:1fr; }
+  .workspace-card { align-items:flex-start; flex-direction:column; }
+  .workspace-actions { width:100%; justify-content:flex-end; }
+  .workspace-toolbar { align-items:flex-start; flex-direction:column; }
+  .workspace-toolbar input { width:100%; }
+}
