@@ -98,8 +98,8 @@ function handleAuthRedirectError() {
   };
 
   const readable = messages[errorCode] ||
-    (description ? decodeURIComponent(description.replace(/\\+/g, " ")).replace(/\+/g, " ") :
-      "Não foi possível concluir a autenticação.");
+    (description ? description.replace(/\+/g, " ") :
+      "Não foi possível concluir a autenticação.")
 
   window.history.replaceState(null, document.title,
     window.location.pathname + window.location.search);
