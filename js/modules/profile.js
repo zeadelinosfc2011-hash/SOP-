@@ -130,9 +130,9 @@ export async function mountProfile(root) {
       if (profileButton) profileButton.textContent = initial;
       // O título de boas-vindas não existe enquanto outra seção substitui o painel inicial.
       if (welcomeTitle) welcomeTitle.textContent = "Olá, " + first + ". Vamos avançar?";
-      profileMessage.textContent = "Perfil atualizado com sucesso.";
+      profileMessage.textContent = "Salvo";
     } catch (error) {
-      profileMessage.textContent = error.message || "Não foi possível salvar o perfil.";
+      profileMessage.textContent = "Não foi possível salvar. Tente novamente.";
     } finally {
       saveButton.disabled = false;
       saveButton.textContent = "Salvar alterações";
