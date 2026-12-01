@@ -196,9 +196,10 @@ export async function mountStudies(root) {
       $("#st-description").value = "";
       await loadData();
     } catch (error) {
-      $("#st-list").innerHTML = '<p class="study-feedback error">Não foi possível adicionar a disciplina. Tente novamente.</p>';
+      message(error?.message || "Não foi possível adicionar a disciplina. Verifique os dados e tente novamente.", true);
+    } finally {
+      button.disabled = false;
     }
-    button.disabled = false;
   });
 
   $("#st-list").addEventListener("click",async event=>{
@@ -235,7 +236,7 @@ export async function mountStudies(root) {
   async function loadData() {
     const [subjectResult,sessionResult] = await Promise.all([
       supabase.from("pos_study_subjects").select("id,name,description,created_at").eq("user_id",user.id).order("created_at",{ascending:true}),
-      supabase.from("pos_study_sessions").select("id,subject_id,title,started_at,duration_minutes,duration_seconds").eq("user_id",user.id).order("started_at",{ascending:false}).limit(30)
+      supabase.from("pos_study_sessions").select("id,subject_id,title,started_at,duration_minutes,duration_seconds").eq("user_id",user.id).order("started_at",{ascending:false})
     ]);
     if (subjectResult.error || sessionResult.error) {
       $("#st-list").innerHTML = '<p class="study-feedback error">Não foi possível carregar os dados. Atualize a página e tente novamente.</p>';
