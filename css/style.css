@@ -806,3 +806,7 @@ html,body{max-width:100%;overflow-x:hidden}
  .study-timer-controls .study-btn{flex:1 1 100%}
  .workspace-summary,.project-kpis{grid-template-columns:1fr}
 }
+
+.study-feedback{min-width:0;overflow-wrap:anywhere}
+.study-feedback.error{color:#e8a09a}
+#st-subject-message:empty{display:none}
