@@ -6,6 +6,7 @@ import { mountDashboardMetrics } from "./dashboard-metrics.js";
 import { supabase } from "./supabase.js";
 import { mountWorkspace } from "./modules/workspace.js";
 import { mountCalendar } from "./modules/calendar.js";
+import { mountProjects } from "./modules/projects.js";
 const content = document.querySelector(".dashboard-content");
 const heading = document.querySelector("#page-heading");
 const overviewMarkup = content.innerHTML;
@@ -29,12 +30,17 @@ document.addEventListener("click", async (event) => {
     await mountStudies(content.querySelector("#studies-module-root"));
     return;
   }
+  if (section === "projects") {
+    content.innerHTML = '<div id="projects-module-root"></div>';
+    await mountProjects(content.querySelector("#projects-module-root"));
+    return;
+  }
   if (section === "agenda") {
     content.innerHTML = '<div id="calendar-module-root"></div>';
     await mountCalendar(content.querySelector("#calendar-module-root"));
     return;
   }
-  if (["projects", "goals", "finance", "notes"].includes(section)) {
+  if (["goals", "finance", "notes"].includes(section)) {
     content.innerHTML = '<div id="workspace-module-root"></div>';
     await mountWorkspace(content.querySelector("#workspace-module-root"), section);
     return;
