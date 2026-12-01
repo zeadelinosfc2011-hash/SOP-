@@ -119,8 +119,8 @@ authForm.addEventListener("submit", async (event) => {
         setMessage("Conta criada. Preparando seu espaço...", "success");
         showDashboard(data.user);
       } else {
-        setMessage("Cadastro iniciado! Confira seu e-mail para confirmar a conta antes de entrar.", "success");
         setAuthMode("login");
+        setMessage("Cadastro iniciado! Confira seu e-mail para confirmar a conta antes de entrar.", "success");
       }
     } else {
       const { data, error } = await supabase.auth.signInWithPassword({ email, password });
