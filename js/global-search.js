@@ -223,6 +223,7 @@ export function mountGlobalSearch() {
       return;
     }
     if (!force && index && activeUserId === user.id) return;
+    const version = sessionVersion;
     loading = true; refreshButton.disabled = true;
     status.textContent = "Sincronizando suas áreas de trabalho...";
     resultsRoot.innerHTML = '<div class="global-search-loading"><span class="search-spinner"></span><b>Atualizando índice</b><small>Consultando seus registros com segurança...</small></div>';
