@@ -262,7 +262,7 @@ export async function mountStudies(root) {
     $("#st-history").innerHTML = sessions.length ? sessions.slice(0,8).map(session=>{
       const subject = subjects.find(s=>s.id===session.subject_id);
       const date = new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"short"}).format(new Date(session.started_at));
-      return '<article class="study-history-item"><span class="study-history-icon">✓</span><div><b>'+esc(session.title)+'</b><small>'+esc(subject ? subject.name : "Disciplina removida")+' · '+date+'</small></div><strong>'+session.duration_minutes+' min</strong></article>';
+      return '<article class="study-history-item"><span class="study-history-icon">✓</span><div><b>'+esc(session.title)+'</b><small>'+esc(subject ? subject.name : "Disciplina removida")+' · '+date+'</small></div><strong>'+formatDuration(session.duration_seconds ?? Number(session.duration_minutes||0)*60)+'</strong></article>';
     }).join("") : '<div class="study-empty-inline">Suas sessões concluídas aparecerão aqui.</div>';
   }
 
