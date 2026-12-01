@@ -54,7 +54,8 @@ export async function mountStudies(root) {
   ].join("");
 
   const $ = selector => root.querySelector(selector);
-  const sessionsLayout = root.querySelector(".study-layout");
+  const sessionMain = root.querySelector(".study-main-column");
+  const sessionSide = root.querySelector(".study-side-column");
   const materialsPanel = $("#study-materials-panel");
   root.querySelectorAll("[data-study-tab]").forEach(tab => tab.addEventListener("click", () => {
     const showMaterials = tab.dataset.studyTab === "materials";
@@ -63,7 +64,8 @@ export async function mountStudies(root) {
       item.classList.toggle("active", active);
       item.setAttribute("aria-selected", String(active));
     });
-    sessionsLayout.hidden = showMaterials;
+    sessionMain.hidden = showMaterials;
+    sessionSide.hidden = showMaterials;
     materialsPanel.hidden = !showMaterials;
     if (showMaterials) loadMaterials();
   }));
