@@ -104,17 +104,19 @@ export async function mountProfile(root) {
     saveButton.textContent = "Salvando...";
     profileMessage.textContent = "";
     try {
-      const { error: profileSaveError } = await supabase.from("pos_profiles").upsert({
-        id: user.id,
-        display_name: displayName,
-        birth_date: birthDate
-      }, { onConflict: "id" });
-      if (profileSaveError) throw profileSaveError;
+      const { data: savedProfile, error: profileSaveError } = await supabase
+        .from("pos_profiles")
+        .update({
+          display_name: displayName,
+          birth_date: birthDate,
+          updated_at: new Date().toISOString()
+        })
+        .eq("id", user.id)
+        .select("id,display_name,birth_date")
+        .maybeSingle();
 
-      const { error: metadataError } = await supabase.auth.updateUser({
-        data: { display_name: displayName }
-      });
-      if (metadataError) throw metadataError;
+      if (profileSaveError) throw profileSaveError;
+      if (!savedProfile) throw new Error("Perfil não encontrado para esta conta.");
 
       const first = displayName.trim().split(/\s+/)[0];
       const initial = first.charAt(0).toUpperCase();
