@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css?v=20261201-site-audit-2">
+  <link rel="stylesheet" href="./css/module-launcher.css?v=20261201-1">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -89,7 +90,31 @@
       <div class="dashboard-main">
         <header class="dashboard-topbar">
           <div class="dashboard-heading-group"><div><span class="eyebrow">SEU CENTRO DE COMANDO</span><h2 id="page-heading">Visão geral</h2></div><img class="dashboard-mascot" src="./assets/sop-mascot.png" alt="" aria-hidden="true"></div>
-          <div class="topbar-actions"><span class="today-pill" id="today-label"></span><button class="avatar avatar-button" id="profile-button" data-section="account" type="button" aria-label="Minha conta">J</button></div>
+          <div class="topbar-actions">
+            <span class="today-pill" id="today-label"></span>
+            <div class="module-launcher-wrap">
+              <button id="module-launcher-button" class="module-launcher-trigger" type="button" aria-label="Abrir central de funcionalidades" aria-expanded="false" aria-controls="module-launcher-panel"><span aria-hidden="true">+</span><small>Explorar</small></button>
+              <section id="module-launcher-panel" class="module-launcher-panel hidden" aria-label="Central de funcionalidades">
+                <div class="module-launcher-heading"><div><span class="eyebrow">NAVEGAÇÃO RÁPIDA</span><h3>Central do SOP</h3><p>Acesse qualquer área do seu espaço.</p></div><button id="module-launcher-close" class="module-launcher-close" type="button" aria-label="Fechar central">×</button></div>
+                <label class="module-launcher-search-label" for="module-launcher-search">Encontrar funcionalidade</label>
+                <input id="module-launcher-search" class="module-launcher-search" type="search" placeholder="Buscar módulo..." autocomplete="off">
+                <div class="module-launcher-grid">
+                  <button class="module-launcher-item" data-section="overview" data-search="inicio painel dashboard visão geral"><span>⌂</span><b>Visão geral</b><small>Resumo do seu espaço</small></button>
+                  <button class="module-launcher-item" data-section="tasks" data-search="tarefas prioridades atividades"><span>✓</span><b>Tarefas</b><small>Organize suas entregas</small></button>
+                  <button class="module-launcher-item" data-section="agenda" data-search="calendário agenda eventos compromissos"><span>▦</span><b>Calendário</b><small>Visualize sua agenda</small></button>
+                  <button class="module-launcher-item" data-section="studies" data-search="estudos aprendizado sessões matérias"><span>⌘</span><b>Estudos</b><small>Acompanhe seu aprendizado</small></button>
+                  <button class="module-launcher-item" data-section="projects" data-search="projetos planos etapas"><span>◇</span><b>Projetos</b><small>Gerencie seus projetos</small></button>
+                  <button class="module-launcher-item" data-section="goals" data-search="objetivos metas hábitos evolução"><span>◎</span><b>Objetivos e hábitos</b><small>Acompanhe sua evolução</small></button>
+                  <button class="module-launcher-item" data-section="finance" data-search="finanças dinheiro orçamento despesas receitas"><span>↗</span><b>Finanças</b><small>Controle seu planejamento</small></button>
+                  <button class="module-launcher-item" data-section="notes" data-search="anotações notas ideias registros"><span>▤</span><b>Anotações</b><small>Registre suas ideias</small></button>
+                  <button class="module-launcher-item" data-section="account" data-search="conta perfil usuário configurações"><span>J</span><b>Minha conta</b><small>Perfil e preferências</small></button>
+                </div>
+                <p id="module-launcher-empty" class="module-launcher-empty hidden">Nenhuma funcionalidade encontrada.</p>
+                <div class="module-launcher-footer"><span>9 áreas disponíveis</span><kbd>ESC</kbd><span>para fechar</span></div>
+              </section>
+            </div>
+            <button class="avatar avatar-button" id="profile-button" data-section="account" type="button" aria-label="Minha conta">J</button>
+          </div>
         </header>
         <div class="dashboard-content">
           <section class="welcome-banner">
@@ -106,16 +131,9 @@
             <div class="progress-track" role="progressbar" aria-label="Versão atual publicada" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span style="width:100%"></span></div>
             <div class="progress-summary"><strong>100% publicado</strong><span>Aguarde atualizações</span></div>
             <details class="updates-disclosure" open>
-              <summary>
-                <span><b>Atualizações do SOP</b><small>Histórico das principais melhorias e novos recursos</small></span>
-                <span class="updates-toggle" aria-hidden="true">⌄</span>
-              </summary>
+              <summary><span><b>Atualizações do SOP</b><small>Histórico das principais melhorias e novos recursos</small></span><span class="updates-toggle" aria-hidden="true">⌄</span></summary>
               <div class="updates-list">
-                <article class="update-entry">
-                  <span class="update-date">30 NOV 2026</span>
-                  <h4>Expansão do espaço de trabalho</h4>
-                  <p>Publicação dos módulos de Agenda, Projetos, Objetivos e hábitos, Finanças e Anotações, integrados ao painel pessoal.</p>
-                </article>
+                <article class="update-entry"><span class="update-date">30 NOV 2026</span><h4>Expansão do espaço de trabalho</h4><p>Publicação dos módulos de Agenda, Projetos, Objetivos e hábitos, Finanças e Anotações, integrados ao painel pessoal.</p></article>
                 <p class="updates-policy">Somente atualizações importantes serão exibidas aqui. Pequenas correções e ajustes internos não entram no histórico.</p>
               </div>
             </details>
