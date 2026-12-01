@@ -38,6 +38,7 @@ export async function mountStudies(root) {
     '<section class="study-module">',
     '<header class="study-hero"><div class="study-hero-copy"><span class="study-kicker">APRENDIZADO INTENCIONAL</span><h1>Estude para compreender.<br><em>Evolua para aplicar.</em></h1><p>Organize disciplinas, pratique com método e acompanhe seu desenvolvimento.</p></div><div class="study-hero-art" aria-hidden="true"><span>∑</span><i>APRENDER</i><b>01</b></div></header>',
     '<section class="study-stats"><article><span>Tempo acumulado</span><strong id="st-total">0h 00min</strong><small>Tempo registrado</small></article><article><span>Sessões concluídas</span><strong id="st-count">0</strong><small>Blocos de aprendizagem</small></article><article><span>Disciplinas</span><strong id="st-subjects">0</strong><small>Áreas em desenvolvimento</small></article></section>',
+    '<nav class="study-main-tabs" role="tablist" aria-label="Seções de estudo"><button type="button" class="active" data-study-tab="sessions" role="tab" aria-selected="true">Meu espaço de estudo</button><button type="button" data-study-tab="materials" role="tab" aria-selected="false">Fotos e arquivos</button></nav>',
     '<div class="study-layout"><div class="study-main-column">',
     '<section class="study-panel study-focus-panel"><div class="study-section-heading"><div><span class="study-kicker">SALA DE FOCO</span><h2>Sessão de estudo</h2><p>Escolha uma disciplina e registre seu progresso.</p></div><span class="study-live-dot" id="st-status">● PRONTO</span></div>',
     '<div class="study-session-fields"><label>Disciplina<select id="st-subject"><option value="">Cadastre uma disciplina primeiro</option></select></label><label>O que você vai estudar?<input id="st-title" maxlength="180" placeholder="Ex.: Funções do 1º grau"></label></div>',
@@ -46,11 +47,27 @@ export async function mountStudies(root) {
     '<section class="study-panel"><div class="study-section-heading"><div><span class="study-kicker">SEU MAPA DE CONHECIMENTO</span><h2>Minhas disciplinas</h2><p>Separe os assuntos por área de estudo.</p></div><span class="study-heading-symbol">▤</span></div>',
     '<form id="st-form" class="study-add-form"><label class="study-add-input">Nova disciplina<input id="st-name" maxlength="120" placeholder="Ex.: Matemática" required></label><label class="study-add-input">Descrição <span>opcional</span><input id="st-description" maxlength="500" placeholder="Ex.: Álgebra, funções e geometria"></label><button class="study-btn study-btn-primary" type="submit">+ Adicionar</button></form><div id="st-list" class="study-subject-grid"></div></section>',
     '<section class="study-panel"><div class="study-section-heading"><div><span class="study-kicker">HISTÓRICO</span><h2>Últimas sessões</h2><p>Veja o que você já construiu.</p></div><span class="study-heading-symbol">◷</span></div><div id="st-history" class="study-history"></div></section>',
-    '</div><aside class="study-side-column"><section class="study-panel study-method-panel"><span class="study-kicker">APRENDA A APRENDER</span><h2>Métodos de estudo</h2><p class="study-panel-intro">Escolha uma técnica para experimentar na próxima sessão.</p><div class="study-method-tabs" role="tablist" aria-label="Métodos de estudo"><button type="button" class="active" data-method="recall">Recordação ativa</button><button type="button" data-method="feynman">Técnica de Feynman</button><button type="button" data-method="spaced">Revisão espaçada</button><button type="button" data-method="practice">Prática deliberada</button></div><div id="st-method-content" class="study-method-content"></div></section>',
+    '</div>',
+    '<section class="study-panel study-materials-panel" id="study-materials-panel" hidden><div class="study-section-heading"><div><span class="study-kicker">BIBLIOTECA PESSOAL</span><h2>Meus materiais</h2><p>Guarde fotos do caderno, apostilas, PDFs e outros arquivos de estudo.</p></div><span class="study-heading-symbol">▧</span></div><form id="st-material-form" class="study-material-form"><label>Vincular a uma disciplina<select id="st-material-subject"><option value="">Material geral</option></select></label><label>Selecionar fotos ou arquivos<input id="st-material-files" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,application/pdf,text/plain,.doc,.docx,.ppt,.pptx,.xls,.xlsx"></label><small>Até 15 MB por arquivo. Formatos: imagens, PDF, documentos, apresentações e planilhas.</small><button class="study-btn study-btn-primary" type="submit">＋ Enviar materiais</button><p id="st-material-message" class="study-feedback" role="status" aria-live="polite"></p></form><div class="study-material-toolbar"><b>Arquivos salvos</b><span id="st-material-count">Carregando...</span></div><div id="st-material-list" class="study-material-grid"><div class="study-empty-inline">Carregando materiais...</div></div></section>',
+    '<aside class="study-side-column"><section class="study-panel study-method-panel"><span class="study-kicker">APRENDA A APRENDER</span><h2>Métodos de estudo</h2><p class="study-panel-intro">Escolha uma técnica para experimentar na próxima sessão.</p><div class="study-method-tabs" role="tablist" aria-label="Métodos de estudo"><button type="button" class="active" data-method="recall">Recordação ativa</button><button type="button" data-method="feynman">Técnica de Feynman</button><button type="button" data-method="spaced">Revisão espaçada</button><button type="button" data-method="practice">Prática deliberada</button></div><div id="st-method-content" class="study-method-content"></div></section>',
     '<section class="study-panel study-tip-panel"><span class="study-kicker">PRINCÍPIO DE APRENDIZAGEM</span><div class="study-tip-mark">“</div><h3>Não confunda reconhecer uma resposta com saber produzi-la.</h3><p>O aprendizado fica mais sólido quando você recupera a informação, explica com suas palavras e aplica em situações novas.</p></section></aside></div></section>'
   ].join("");
 
   const $ = selector => root.querySelector(selector);
+  const sessionsLayout = root.querySelector(".study-layout");
+  const materialsPanel = $("#study-materials-panel");
+  root.querySelectorAll("[data-study-tab]").forEach(tab => tab.addEventListener("click", () => {
+    const showMaterials = tab.dataset.studyTab === "materials";
+    root.querySelectorAll("[data-study-tab]").forEach(item => {
+      const active = item === tab;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-selected", String(active));
+    });
+    sessionsLayout.hidden = showMaterials;
+    materialsPanel.hidden = !showMaterials;
+    if (showMaterials) loadMaterials();
+  }));
+
   let subjects = [];
   let sessions = [];
   let elapsed = 0;
@@ -198,7 +215,7 @@ export async function mountStudies(root) {
       $("#st-list").innerHTML = '<p class="study-feedback error">Não foi possível carregar os dados. Atualize a página e tente novamente.</p>';
       return;
     }
-    subjects = subjectResult.data || [];
+    subjects = subjectResult.data || [];\n    if (typeof refreshMaterialSubjects === "function") refreshMaterialSubjects();
     sessions = sessionResult.data || [];
     const selected = $("#st-subject").value;
     $("#st-subject").innerHTML = subjects.length ? '<option value="">Selecione uma disciplina</option>'+subjects.map(s=>'<option value="'+s.id+'">'+esc(s.name)+'</option>').join("") : '<option value="">Cadastre uma disciplina primeiro</option>';
@@ -222,7 +239,152 @@ export async function mountStudies(root) {
     }).join("") : '<div class="study-empty-inline">Suas sessões concluídas aparecerão aqui.</div>';
   }
 
+
+  const MATERIAL_BUCKET = "sop-study-materials";
+  const MAX_FILE_SIZE = 15 * 1024 * 1024;
+  const allowedMime = new Set([
+    "image/jpeg","image/png","image/webp","image/heic","application/pdf","text/plain",
+    "application/msword","application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/vnd.ms-powerpoint","application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "application/vnd.ms-excel","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  ]);
+  const fileInput = $("#st-material-files");
+  const materialForm = $("#st-material-form");
+  const materialMessage = $("#st-material-message");
+
+  function formatBytes(bytes) {
+    if (bytes < 1024 * 1024) return Math.max(1,Math.round(bytes/1024)) + " KB";
+    return (bytes/(1024*1024)).toFixed(1).replace(".",",") + " MB";
+  }
+  function materialType(mime) {
+    if (mime.startsWith("image/")) return "Imagem";
+    if (mime === "application/pdf") return "PDF";
+    if (mime.includes("word") || mime === "application/msword") return "Documento";
+    if (mime.includes("presentation") || mime.includes("powerpoint")) return "Apresentação";
+    if (mime.includes("sheet") || mime.includes("excel")) return "Planilha";
+    return "Arquivo";
+  }
+  async function loadMaterials() {
+    $("#st-material-list").innerHTML = '<div class="study-empty-inline">Carregando materiais...</div>';
+    const {data,error} = await supabase.from("pos_study_materials")
+      .select("id,subject_id,title,storage_path,mime_type,size_bytes,created_at")
+      .eq("user_id",user.id).order("created_at",{ascending:false});
+    if (error) {
+      $("#st-material-list").innerHTML = '<div class="study-empty-inline">Não foi possível carregar os materiais. Atualize a página e tente novamente.</div>';
+      $("#st-material-count").textContent = "Falha ao carregar";
+      return;
+    }
+    const materials = data || [];
+    $("#st-material-count").textContent = materials.length + (materials.length === 1 ? " arquivo" : " arquivos");
+    if (!materials.length) {
+      $("#st-material-list").innerHTML = '<div class="study-empty-inline"><b>Sua biblioteca está vazia.</b><span>Adicione fotos das anotações ou arquivos para reuni-los aqui.</span></div>';
+      return;
+    }
+    const signed = await Promise.all(materials.map(async item => {
+      const result = await supabase.storage.from(MATERIAL_BUCKET).createSignedUrl(item.storage_path,3600);
+      return {...item,url:result.data?.signedUrl || null};
+    }));
+    $("#st-material-list").innerHTML = signed.map(item => {
+      const subject = subjects.find(s=>s.id===item.subject_id);
+      const image = item.mime_type.startsWith("image/") && item.url;
+      const date = new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"short",year:"numeric"}).format(new Date(item.created_at));
+      return '<article class="study-material-card"><div class="study-material-preview">'+(image ? '<img src="'+esc(item.url)+'" alt="Prévia de '+esc(item.title)+'" loading="lazy">' : '<span>'+ (item.mime_type === "application/pdf" ? "PDF" : "▤") +'</span>')+'</div><div class="study-material-info"><b>'+esc(item.title)+'</b><small>'+esc(subject?.name || "Material geral")+' · '+materialType(item.mime_type)+' · '+formatBytes(Number(item.size_bytes))+'</small><small>'+date+'</small><div class="study-material-actions">'+(item.url ? '<a href="'+esc(item.url)+'" target="_blank" rel="noopener">Abrir arquivo</a>' : '<span>Prévia indisponível</span>')+'<button type="button" data-material-delete="'+item.id+'">Excluir</button></div></div></article>';
+    }).join("");
+  }
+
+  materialForm.addEventListener("submit",async event => {
+    event.preventDefault();
+    const files = Array.from(fileInput.files || []);
+    if (!files.length) {
+      materialMessage.textContent = "Selecione ao menos uma foto ou arquivo.";
+      materialMessage.classList.add("error");
+      return;
+    }
+    const invalid = files.find(file => file.size > MAX_FILE_SIZE || !allowedMime.has(file.type));
+    if (invalid) {
+      materialMessage.textContent = invalid.size > MAX_FILE_SIZE
+        ? "O arquivo "+invalid.name+" ultrapassa o limite de 15 MB."
+        : "O formato de "+invalid.name+" não é permitido.";
+      materialMessage.classList.add("error");
+      return;
+    }
+    const submit = materialForm.querySelector('[type="submit"]');
+    submit.disabled = true;
+    materialMessage.classList.remove("error");
+    let uploaded = 0;
+    for (const file of files) {
+      materialMessage.textContent = "Enviando "+(uploaded+1)+" de "+files.length+": "+file.name;
+      const safeName = file.name.normalize("NFKD").replace(/[^\w.-]+/g,"_").slice(-120) || "material";
+      const path = user.id+"/"+crypto.randomUUID()+"-"+safeName;
+      const mime = file.type || "application/octet-stream";
+      const upload = await supabase.storage.from(MATERIAL_BUCKET).upload(path,file,{contentType:mime,upsert:false});
+      if (upload.error) {
+        materialMessage.textContent = "Falha ao enviar "+file.name+". "+upload.error.message;
+        materialMessage.classList.add("error");
+        break;
+      }
+      const saved = await supabase.from("pos_study_materials").insert({
+        user_id:user.id,
+        subject_id:$("#st-material-subject").value || null,
+        title:file.name.slice(0,180),
+        storage_path:path,
+        mime_type:mime,
+        size_bytes:file.size
+      });
+      if (saved.error) {
+        await supabase.storage.from(MATERIAL_BUCKET).remove([path]);
+        materialMessage.textContent = "O arquivo foi enviado, mas não pôde ser registrado. Tente novamente.";
+        materialMessage.classList.add("error");
+        break;
+      }
+      uploaded++;
+    }
+    fileInput.value = "";
+    submit.disabled = false;
+    if (uploaded) {
+      materialMessage.classList.remove("error");
+      materialMessage.textContent = uploaded+" arquivo(s) salvo(s) na sua biblioteca.";
+      await loadMaterials();
+    }
+  });
+
+  $("#st-material-list").addEventListener("click",async event => {
+    const button = event.target.closest("[data-material-delete]");
+    if (!button) return;
+    if (!confirm("Excluir este material? Esta ação não pode ser desfeita.")) return;
+    button.disabled = true;
+    const id = button.dataset.materialDelete;
+    const {data,error} = await supabase.from("pos_study_materials")
+      .select("id,storage_path").eq("id",id).eq("user_id",user.id).maybeSingle();
+    if (error || !data) {
+      materialMessage.textContent = "Não foi possível localizar o material.";
+      button.disabled = false;
+      return;
+    }
+    const removed = await supabase.storage.from(MATERIAL_BUCKET).remove([data.storage_path]);
+    if (removed.error) {
+      materialMessage.textContent = "Não foi possível remover o arquivo do armazenamento.";
+      button.disabled = false;
+      return;
+    }
+    const deleted = await supabase.from("pos_study_materials").delete().eq("id",id).eq("user_id",user.id);
+    if (deleted.error) {
+      materialMessage.textContent = "Arquivo removido, mas o registro não pôde ser atualizado.";
+      button.disabled = false;
+      return;
+    }
+    materialMessage.textContent = "Material excluído.";
+    await loadMaterials();
+  });
+
+  function refreshMaterialSubjects() {
+    const selected = $("#st-material-subject").value;
+    $("#st-material-subject").innerHTML = '<option value="">Material geral</option>'+subjects.map(subject=>'<option value="'+subject.id+'">'+esc(subject.name)+'</option>').join("");
+    if (subjects.some(subject=>subject.id===selected)) $("#st-material-subject").value = selected;
+  }
+
   await loadData();
+  refreshMaterialSubjects();
   timerButtons();
   updateClock();
 }
