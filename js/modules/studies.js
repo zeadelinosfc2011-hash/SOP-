@@ -145,7 +145,7 @@ export async function mountStudies(root) {
 
   $("#st-finish").addEventListener("click",async()=>{
     if (running) {
-      elapsed += Math.floor((Date.now()-startedAt)/1000);
+      elapsedMs += Date.now()-startedAt;
       running = false;
       startedAt = null;
       clearInterval(ticker);
