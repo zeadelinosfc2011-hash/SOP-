@@ -240,7 +240,9 @@ export function mountGlobalSearch() {
   }
   function open() {
     previousFocus = document.activeElement;
-    overlay.classList.remove("hidden"); document.body.classList.add("global-search-open");\n    document.querySelector("#module-launcher-panel")?.classList.add("hidden");\n    document.querySelector("#module-launcher-button")?.setAttribute("aria-expanded","false");
+    overlay.classList.remove("hidden"); document.body.classList.add("global-search-open");
+    document.querySelector("#module-launcher-panel")?.classList.add("hidden");
+    document.querySelector("#module-launcher-button")?.setAttribute("aria-expanded","false");
     openButton.setAttribute("aria-expanded","true"); input.focus();
     if (!index || activeUserId === null || Date.now() - index.loadedAt > 120000) refreshIndex(); else render();
   }
