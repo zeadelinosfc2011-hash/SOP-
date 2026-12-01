@@ -270,3 +270,24 @@ a { color: inherit; text-decoration: none; }
 .weekly-edit { min-height:38px; padding:0 13px; color:var(--gold-bright); font-size:11px; }
 .weekly-dialog { width:min(520px,calc(100% - 28px)); }
 .weekly-dialog .task-textarea { min-height:82px; }
+
+
+/* Ajuste de enquadramento do selo no banner principal */
+.banner-seal { flex:0 0 112px; text-align:center; }
+.banner-seal span { display:block; width:100%; margin:0 0 3px; line-height:1; text-align:center; }
+.banner-seal small {
+  display:block;
+  width:82px;
+  max-width:82px;
+  margin:0 auto;
+  font-size:6px;
+  line-height:1.35;
+  letter-spacing:.055em;
+  text-align:center;
+  white-space:normal;
+  overflow-wrap:normal;
+}
+@media (max-width:680px) {
+  .banner-seal { flex:0 0 74px; }
+  .banner-seal small { width:64px; max-width:64px; font-size:5px; line-height:1.35; letter-spacing:.035em; }
+}
