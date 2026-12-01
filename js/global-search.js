@@ -140,7 +140,7 @@ async function loadIndex(user) {
     ["Revisão espaçada","Retome conteúdos em intervalos crescentes para fortalecer a memória."],
     ["Prática deliberada","Treine uma habilidade específica, analise erros e ajuste a estratégia."]
   ];
-  methods.forEach(([title,detail],index => docs.push(makeDocument("studies","studies",{id:"study-method-"+index},title,detail,"Método de estudo")));
+  methods.forEach(([title,detail],index) => docs.push(makeDocument("studies","studies",{id:"study-method-"+index},title,detail,"Método de estudo")));
 
   for (const row of byKey.materials || []) {
     const subject = subjects.get(row.subject_id);
