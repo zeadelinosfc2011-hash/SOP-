@@ -8,10 +8,11 @@ import { mountWorkspace } from "./modules/workspace.js";
 import { mountCalendar } from "./modules/calendar.js";
 import { mountProjects } from "./modules/projects.js";
 import { mountGlobalSearch } from "./global-search.js";
+import { mountTools } from "./modules/tools.js?v=20261201-1";
 const content = document.querySelector(".dashboard-content");
 const heading = document.querySelector("#page-heading");
 const overviewMarkup = content.innerHTML;
-const labels = { overview:"Visão geral", tasks:"Tarefas", agenda:"Calendário", studies:"Estudos", projects:"Projetos", goals:"Objetivos e hábitos", finance:"Finanças", notes:"Anotações", account:"Minha conta" };
+const labels = { overview:"Visão geral", tasks:"Tarefas", agenda:"Calendário", studies:"Estudos", projects:"Projetos", goals:"Objetivos e hábitos", finance:"Finanças", notes:"Anotações", account:"Minha conta", tools:"Ferramentas" };
 let navigationSequence = 0;
 
 async function navigateToSection(event) {
@@ -60,6 +61,11 @@ async function navigateToSection(event) {
     if (["goals", "finance", "notes"].includes(section)) {
       content.innerHTML = '<div id="workspace-module-root"></div>';
       await mountWorkspace(content.querySelector("#workspace-module-root"), section);
+      return;
+    }
+    if (section === "tools") {
+      content.innerHTML = '<div id="tools-module-root"></div>';
+      await mountTools(content.querySelector("#tools-module-root"));
       return;
     }
     if (section === "tasks") {
