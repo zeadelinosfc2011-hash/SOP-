@@ -276,34 +276,7 @@ function openRecoveryDialog() {
   }, { once: true });
 }
 
-document.querySelectorAll("[data-section]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const section = button.dataset.section;
-    const labels = {
-      overview: "Visão geral",
-      tasks: "Tarefas",
-      agenda: "Agenda",
-      studies: "Estudos",
-      projects: "Projetos",
-      goals: "Objetivos e hábitos",
-      finance: "Finanças",
-      notes: "Anotações"
-    };
-    document.querySelectorAll(".nav-item").forEach((item) => {
-      item.classList.toggle("active", item.dataset.section === section);
-    });
-    $("#page-heading").textContent = labels[section] || "Visão geral";
-    const oldNotice = $(".module-coming-soon");
-    if (oldNotice) oldNotice.remove();
-    if (section !== "overview") {
-      const notice = document.createElement("div");
-      notice.className = "module-coming-soon";
-      notice.textContent = (labels[section] || "Este módulo") + " será implementado na próxima etapa.";
-      notice.style.cssText = "margin:16px 0;padding:15px 18px;border:1px solid rgba(214,179,106,.2);border-radius:10px;background:rgba(214,179,106,.06);color:#e4c982;font-size:12px";
-      $(".dashboard-content").prepend(notice);
-    }
-  });
-});
+// A navegação das seções é centralizada em tasks-router.js.
 
 supabase.auth.onAuthStateChange((event, session) => {
   if (event === "PASSWORD_RECOVERY") {
