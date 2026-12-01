@@ -1,4 +1,5 @@
 import { mountTasks } from "./modules/tasks.js";
+import { mountWeeklyReflection } from "./weekly-reflection.js";
 const content = document.querySelector(".dashboard-content");
 const heading = document.querySelector("#page-heading");
 const overviewMarkup = content.innerHTML;
@@ -11,7 +12,7 @@ document.addEventListener("click", async (event) => {
   const section = button.dataset.section;
   document.querySelectorAll(".nav-item").forEach(item => item.classList.toggle("active", item.dataset.section === section));
   heading.textContent = labels[section];
-  if (section === "overview") { content.innerHTML = overviewMarkup; return; }
+  if (section === "overview") { content.innerHTML = overviewMarkup; await mountWeeklyReflection(); return; }
   if (section === "tasks") {
     content.innerHTML = '<div id="tasks-module-root"></div>';
     await mountTasks(content.querySelector("#tasks-module-root"));
