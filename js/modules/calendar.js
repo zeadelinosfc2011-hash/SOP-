@@ -96,7 +96,7 @@ export async function mountCalendar(root) {
   }
   function fillSelectors() {
     $("#cal-month-select").innerHTML=Array.from({length:12},(_,i)=>'<option value="'+i+'" '+(i===cursor.getMonth()?"selected":"")+'>'+new Intl.DateTimeFormat("pt-BR",{month:"long"}).format(new Date(2020,i,1))+'</option>').join("");
-    const years=Array.from({length: nineYears()},(_,i)=>now.getFullYear()-4+i);
+    const years=Array.from({length: nineYears()},(_,i)=>cursor.getFullYear()-4+i);
     $("#cal-year-select").innerHTML=years.map(y=>'<option value="'+y+'" '+(y===cursor.getFullYear()?"selected":"")+'>'+y+'</option>').join("");
   }
   function nineYears(){return 9;}
@@ -130,7 +130,7 @@ export async function mountCalendar(root) {
     $("#cal-day-title").textContent=fmt(d);
     $("#cal-day-subtitle").textContent=new Intl.DateTimeFormat("pt-BR",{weekday:"long"}).format(d);
     $("#cal-day-count").textContent=items.length+" "+(items.length===1?"atividade":"atividades");
-    $("#cal-holiday").innerHTML=holiday?'<div class="calendar-holiday-card"><b>Feriado</b><span>'+esc(holiday)+'</span><small>Feriado identificado pela base consultada. Feriados municipais podem não estar incluídos.</small></div>':'<div class="calendar-no-holiday">Nenhum feriado nacional/estadual identificado para esta data.</div>';
+    $("#cal-holiday").innerHTML=holiday?'<div class="calendar-holiday-card"><b>Feriado</b><span>'+esc(holiday)+'</span><small>Feriado identificado pela base consultada. Feriados municipais podem não estar incluídos.</small></div>':'<div class="calendar-no-holiday">Nenhum feriado nacional identificado para esta data. Feriados estaduais e municipais podem não estar incluídos.</div>';
     if(!items.length){$("#cal-day-items").innerHTML='<div class="tasks-empty"><h3>Nenhuma atividade registrada</h3><p>Não há eventos ou prazos cadastrados para este dia.</p></div>';return;}
     $("#cal-day-items").innerHTML=items.map(item=>'<article class="calendar-activity activity-'+classNames[item.type]+'"><span class="calendar-activity-time">'+(item.allDay?"Dia inteiro":time(item.start)||"Prazo")+'</span><div class="calendar-activity-main"><div class="calendar-activity-title"><b>'+esc(item.title)+'</b><span>'+categories[item.type]+'</span></div>'+(item.description?'<p>'+esc(item.description)+'</p>':"")+(item.location?'<small>⌖ '+esc(item.location)+'</small>':"")+(item.end?'<small>Até '+time(item.end)+'</small>':"")+(item.status?'<small>Status: '+esc(item.status)+'</small>':"")+(item.duration?'<small>'+item.duration+' min de estudo</small>':"")+'</div></article>').join("");
   }
