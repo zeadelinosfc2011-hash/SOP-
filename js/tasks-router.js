@@ -1,7 +1,7 @@
 import { mountTasks } from "./modules/tasks.js";
 import { mountWeeklyReflection } from "./weekly-reflection.js";
 import { mountProfile } from "./modules/profile.js";
-import { mountStudies } from "./modules/studies.js";
+import { mountStudies } from "./modules/studies.js?v=20261201-site-audit-2";
 import { mountDashboardMetrics } from "./dashboard-metrics.js";
 import { supabase } from "./supabase.js";
 import { mountWorkspace } from "./modules/workspace.js";
