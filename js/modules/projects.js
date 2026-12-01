@@ -165,9 +165,9 @@ export async function mountProjects(root) {
     if(payload.start_date&&payload.target_date&&payload.target_date<payload.start_date){msg.textContent="O prazo final não pode anteceder a data de início.";return;}
     if(payload.budget_amount!==null&&(!Number.isFinite(payload.budget_amount)||payload.budget_amount<0)){msg.textContent="Informe um orçamento válido.";return;}
     if(!payload.involves_finances)payload.budget_amount=null;
-    const q=editingProject?await supabase.from("pos_projects").update({...payload,updated_at:new Date().toISOString()}).eq("id",editingProject):await supabase.from("pos_projects").insert({...payload,user_id:user.id});
+    const q=editingProject?await supabase.from("pos_projects").update({...payload,updated_at:new Date().toISOString()}).eq("id",editingProject).select("id").single():await supabase.from("pos_projects").insert({...payload,user_id:user.id}).select("id").single();
     if(q.error){msg.textContent=q.error.message;return;}
-    projectDialog.close();selectedId=q.data?.[0]?.id||selectedId;await load();
+    projectDialog.close();selectedId=q.data?.id||selectedId;await load();
   });
   milestoneForm.addEventListener("submit",async e=>{
     e.preventDefault();const msg=$("#milestone-form-message");msg.textContent="";
